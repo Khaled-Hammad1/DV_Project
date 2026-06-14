@@ -1,4 +1,4 @@
-ass test;
+class test;
 
   virtual my_interface vif;
   Environment env;
@@ -8,15 +8,12 @@ ass test;
 
   function new(int number_of_tests = 20);
     this.number_of_tests = number_of_tests;
-    this.test_name = "default_test";
-
-    void'($value$plusargs("NUM_TESTS=%d", this.number_of_tests));
-    void'($value$plusargs("TEST_NAME=%s", this.test_name));
+    this.test_name = "member2_basic_test";
   endfunction
 
   function void build();
     $display("[TEST] Build started: %s", test_name);
-    $display("[TEST] Number of transactions = %0d", number_of_tests);
+    $display("[TEST] Number of tests = %0d", number_of_tests);
 
     env = new(number_of_tests);
     env.build();
