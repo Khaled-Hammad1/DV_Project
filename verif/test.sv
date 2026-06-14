@@ -1,4 +1,4 @@
-class test;
+ass test;
 
   virtual my_interface vif;
   Environment env;
