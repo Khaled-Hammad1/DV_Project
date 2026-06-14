@@ -13,7 +13,6 @@ interface my_interface (input logic clk);
     logic [15:0] drop_cnt;
 
     clocking drv_cb @(posedge clk);
-        default input #1step output #1step;
         output rst_n;
         output in_vld;
         output data_in;
