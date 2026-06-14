@@ -4,7 +4,7 @@ class Enviroment ;
   int number_of_tests;
 
   
-  mailbox #(transation) mon2chk;
+  mailbox #(transation) mon2scb;
   Agent age;
   scoreboard scb;
   
@@ -28,7 +28,7 @@ class Enviroment ;
   
   task connect ();
     age.vif = vif;
-    scb.mon2chk = mon2chk;
+    scb.mon2scb = mon2scb;
     
   endtask:connect
   
