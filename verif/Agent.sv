@@ -2,52 +2,49 @@ class Agent;
   
   virtual my_interface vif;
   
-  mailbox #(transation) gen2age;
-  mailbox #(transation) age2driv;
+  mailbox #(transation) gen2drv;
+  mailbox #(transaction) exp2scb;
+  mailbox #(transaction) mon2scb;
+  
   int number_of_tests;
 
-  
-  Generater gen;
-  Driver driv;
+  Generator gen;
+  Driver drv;
+  Monitor mon;
   
   
   function new(int number_of_tests);
-    
     int number_of_tests = number_of_tests;
-    
   endfunction 
   
-  task build ();
-    
-    gen2age = new();
-    age2driv = new();
+  function build ();
+    gen2drv = new();
     
     gen= new(gen2age,number_of_tests);
-    driv= new(age2driv,number_of_tests);
-    age.build();
+    drv= new(age2driv,number_of_tests);
+    mon= new(age2driv,number_of_tests);
     
-  endtask:build
+
+    
+  endfunction:build
   
-  
-  task connect ();
+  function connect ();
+    gen.gen2drv = gen2drv;
     
-    driv.vif = vif;
-    gen.gen2age=gen2age;
-    driv.age2driv=age2driv;
+    drv.vif = vif;
+    drv.gen2drv = gen2drv;
+    drv.exp2scb = exp2scb;
     
-    
-  endtask:connect
+    mon.vif = vif;
+    mon.mon2scb = mon2scb;
+  endfunction:connect
   
   task run ();
-    
-    repeat (20) begin
-    
-    transation tr;
-  
-    tr=gen2age.get();
-    age2driv.put(tr);
-      
-    end
+    fork
+        gen.body();
+        drv.run();
+        mon.run();
+    join_none
   endtask:run
   
   
