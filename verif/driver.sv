@@ -1,4 +1,4 @@
-class driver;
+class Driver;
 
   virtual my_interface vif;
 
