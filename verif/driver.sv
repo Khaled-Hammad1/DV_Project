@@ -1,31 +1,47 @@
 class driver;
-  
+
   virtual my_interface vif;
-  
-  mailbox #(transation) age2driv;
-  int number_of_tests;
-  
-  function new(mailbox mail,number_of_tests) 
-    this.number_of_tests=number_of_tests;
-    age2driv=mail;
-  endfunction 
-  
+
+  mailbox #(transaction) gen2drv;
+  mailbox #(transaction) exp2scb;
+
+
+  task drive_transaction(transaction tr);
+
+    transaction exp;
+
+    exp = tr.clone();
+    exp2scb.put(exp);
+
+    @(vif.drv_cb);
+
+    vif.drv_cb.rst_n      <= tr.rst_n;
+    vif.drv_cb.in_vld     <= tr.in_vld;
+    vif.drv_cb.data_in    <= tr.data_in;
+    vif.drv_cb.cfg        <= tr.cfg;
+    vif.drv_cb.local_rdy  <= tr.local_rdy;
+    vif.drv_cb.remote_rdy <= tr.remote_rdy;
+
+  endtask : drive_transaction
+
+
   task run();
-    transation tr;
-    repeat(number_of_tests)begin 
-    tr = gen2age.get();
-      
-       
+
+    transaction tr;
+
+    forever begin
+
+      gen2drv.get(tr);
+
+      if (tr == null) begin
+        $display("[%0t] DRIVER received end-of-test marker", $time);
+        break;
+      end
+
+      drive_transaction(tr);
+
     end
-    
-      
-    
-  endtask:run
-  
-  
-  
-  
-  
-  
-  
+
+  endtask : run
+
 endclass
