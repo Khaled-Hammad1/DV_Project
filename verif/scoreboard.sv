@@ -1,6 +1,6 @@
 class scoreboard;
   
-    mailbox #(transaction) exp2scb;
+  // mailbox #(transaction) exp2scb;
     mailbox #(transaction) mon2scb;
   
   
@@ -19,7 +19,7 @@ class scoreboard;
 
     while (1) begin //change it
 
-      exp2scb.get(exp);
+    //  exp2scb.get(exp);
       mon2scb.get(act);
 
       compare(exp, act);

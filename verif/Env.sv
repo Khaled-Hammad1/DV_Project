@@ -5,7 +5,7 @@ class Enviroment;
 
   
   mailbox #(transation) mon2scb;
-  mailbox #(transation) exp2scb;
+ // mailbox #(transation) exp2scb;
   Agent age;
   scoreboard scb;
   
@@ -18,7 +18,7 @@ class Enviroment;
   task build ();
     
     mon2scb = new();
-    exp2scb = new();
+   // exp2scb = new();
     age= new(number_of_tests);
     scb= new();
     age.build();
@@ -28,13 +28,13 @@ class Enviroment;
   
   task connect ();
     age.vif = vif;
-    agt.exp2scb = exp2scb;
+    //agt.exp2scb = exp2scb;
     agt.mon2scb = mon2scb;
     
     agt.connect();
     
     scb.mon2scb = mon2scb;
-    scb.exp2scb = exp2scb;
+    //scb.exp2scb = exp2scb;
     
     
     

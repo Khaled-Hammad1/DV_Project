@@ -3,7 +3,7 @@ class Agent;
   virtual my_interface vif;
   
   mailbox #(transation) gen2drv;
-  mailbox #(transaction) exp2scb;
+ // mailbox #(transaction) exp2scb;
   mailbox #(transaction) mon2scb;
   
   int number_of_tests;
@@ -33,7 +33,7 @@ class Agent;
     
     drv.vif = vif;
     drv.gen2drv = gen2drv;
-    drv.exp2scb = exp2scb;
+  //  drv.exp2scb = exp2scb;
     
     mon.vif = vif;
     mon.mon2scb = mon2scb;

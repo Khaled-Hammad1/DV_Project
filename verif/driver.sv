@@ -3,15 +3,15 @@ class Driver;
   virtual my_interface vif;
 
   mailbox #(transaction) gen2drv;
-  mailbox #(transaction) exp2scb;
+//  mailbox #(transaction) exp2scb;
 
 
   task drive_transaction(transaction tr);
 
-    transaction exp;
+    //transaction exp;
 
-    exp = tr.clone();
-    exp2scb.put(exp);
+   // exp = tr.clone();
+  //  exp2scb.put(exp);
 
     @(vif.drv_cb);
 
