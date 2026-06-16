@@ -35,7 +35,8 @@ class Enviroment;
     
     scb.mon2scb = mon2scb;
     //scb.exp2scb = exp2scb;
-    
+    scb.number_of_tests=age.gen.number_of_tests;
+
     
     
   endtask:connect
@@ -50,6 +51,6 @@ class Enviroment;
     
   endtask:run
   
-  
+ 
   
 endclass

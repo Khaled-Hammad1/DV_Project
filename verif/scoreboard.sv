@@ -2,7 +2,7 @@ class scoreboard;
   
   // mailbox #(transaction) exp2scb;
     mailbox #(transaction) mon2scb;
-  
+    int number_of_tests;  
   
   
    task compare(exp, act);
@@ -15,9 +15,9 @@ class scoreboard;
     transaction exp;
     transaction act;
 
-    checked_count = 0;
+    
 
-    while (1) begin //change it
+    for (int i = 0 ; i< number_of_tests ; i++)begin 
 
     //  exp2scb.get(exp);
       mon2scb.get(act);
@@ -26,7 +26,9 @@ class scoreboard;
 
 
     end
-    
+
+
+
   endtask
   
   
