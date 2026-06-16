@@ -1,16 +1,8 @@
 class Monitor;
 
   virtual my_interface vif;
-
   mailbox #(transaction) mon2scb;
 
-  function new(
-    virtual my_interface vif,
-    mailbox #(transaction) mon2scb
-  );
-    this.vif = vif;
-    this.mon2scb = mon2scb;
-  endfunction
 
 
   task run();

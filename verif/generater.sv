@@ -3,11 +3,14 @@ class generater;
   mailbox #(transation) gen2age;
   int number_of_tests;
   
-  function new(mailbox mail,number_of_tests) 
+  function new(number_of_tests) 
     this.number_of_tests=number_of_tests;
-    gen2age=mail;
   endfunction 
   
+
+
+
+
   task run();
     
     transation tr;
