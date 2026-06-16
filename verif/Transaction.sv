@@ -115,6 +115,25 @@ class transaction;
   endfunction : expected_drop_cnt
 
   
+    function transaction copy_in()
+    
+    
+    transaction c;
+
+    c = new({tr_name, "_copy"});
+    
+    c.rst_n      = this.rst_n;
+    c.in_vld      = this.in_vld;
+    c.data_in     = this.data_in;
+    c.cfg         = this.cfg;
+    c.local_rdy   = this.local_rdy;
+    c.remote_rdy  = this.remote_rdy;
+    
+    return c;
+    
+    
+  endfunction 
+
 
   function transaction clone();
     transaction c;
