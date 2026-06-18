@@ -1,9 +1,9 @@
 class Generator;
   
-	mailbox #(transation) gen2drv;
+  mailbox #(transation) gen2age;
   int number_of_tests;
   
-  function new(number_of_tests) 
+  function new(int number_of_tests); 
     this.number_of_tests=number_of_tests;
   endfunction 
   
@@ -13,7 +13,7 @@ class Generator;
 
   task run();
     
-    transation tr;
+    transaction tr;
 	
 	////////////////////////////////////////////////////////////
     //Direct test
@@ -124,11 +124,11 @@ class Generator;
   //////////////////////////////////////////////////////////////////
     repeat(number_of_tests)begin 
       
-      tr= new()
+      tr= new();
       if(!tr.randomize()) 
         $fatal("can't randomize transation");
       else  
-        gen2drv.put(tr);
+        gen2age.put(tr);
        
     end
     
