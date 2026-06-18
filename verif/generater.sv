@@ -1,6 +1,6 @@
-class generater;
+class Generator;
   
-  mailbox #(transation) gen2age;
+	mailbox #(transation) gen2drv;
   int number_of_tests;
   
   function new(number_of_tests) 
@@ -128,7 +128,7 @@ class generater;
       if(!tr.randomize()) 
         $fatal("can't randomize transation");
       else  
-        gen2age.put(tr);
+        gen2drv.put(tr);
        
     end
     
