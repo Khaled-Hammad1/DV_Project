@@ -1,6 +1,6 @@
 class Generator;
   
-  mailbox #(transation) gen2drv;
+  mailbox #(transaction) gen2drv;
   int number_of_tests;
   
   function new(int number_of_tests); 

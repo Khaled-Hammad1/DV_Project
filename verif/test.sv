@@ -1,7 +1,7 @@
 class test;
 
   virtual my_interface vif;
-  Environment env;
+  Enviroment env;
 
   int number_of_tests;
   string test_name;

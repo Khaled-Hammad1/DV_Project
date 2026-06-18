@@ -2,7 +2,7 @@ class Agent;
   
   virtual my_interface vif;
   
-  mailbox #(transation) gen2drv;
+  mailbox #(transaction) gen2drv;
  // mailbox #(transaction) exp2scb;
   mailbox #(transaction) mon2scb;
   
@@ -17,12 +17,12 @@ class Agent;
     int number_of_tests = number_of_tests;
   endfunction 
   
-  function build ();
+  function void build ();
     gen2drv = new();
     
-    gen= new(gen2age,number_of_tests);
-    drv= new(age2driv,number_of_tests);
-    mon= new(age2driv,number_of_tests);
+    gen= new(number_of_tests);
+    drv= new();
+    mon= new();
     
 
     
@@ -41,7 +41,7 @@ class Agent;
   
   task run ();
     fork
-        gen.body();
+        gen.run();
         drv.run();
         mon.run();
     join_none
