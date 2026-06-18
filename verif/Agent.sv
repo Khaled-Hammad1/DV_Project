@@ -14,7 +14,7 @@ class Agent;
   
   
   function new(int number_of_tests);
-    int number_of_tests = number_of_tests;
+     this.number_of_tests = number_of_tests;
   endfunction 
   
   function void build ();
@@ -28,7 +28,7 @@ class Agent;
     
   endfunction:build
   
-  function connect ();
+  function void connect();
     gen.gen2drv = gen2drv;
     
     drv.vif = vif;

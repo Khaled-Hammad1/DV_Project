@@ -10,12 +10,12 @@ class Enviroment;
   scoreboard scb;
   
   function new(int number_of_tests);
-    int number_of_tests = number_of_tests;
+    this.number_of_tests = number_of_tests;
   endfunction
   
   
   
-  task build ();
+  function void build();
     
     mon2scb = new();
    // exp2scb = new();
@@ -23,10 +23,10 @@ class Enviroment;
     scb= new();
     age.build();
     
-  endtask:build
+  endfunction:build
   
   
-  task connect ();
+  function void connect ();
     age.vif = vif;
     //agt.exp2scb = exp2scb;
     age.mon2scb = mon2scb;
@@ -39,7 +39,7 @@ class Enviroment;
 
     
     
-  endtask:connect
+  endfunction:connect
   
   task run ();
     
