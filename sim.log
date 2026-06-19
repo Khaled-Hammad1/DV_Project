@@ -1,7 +1,7 @@
 Command: /home/st58/BIRD_1220523/./simv -l sim.log
 Chronologic VCS simulator copyright 1991-2022
 Contains Synopsys proprietary information.
-Compiler version T-2022.06-SP2_Full64; Runtime version T-2022.06-SP2_Full64;  Jun 20 01:12 2026
+Compiler version T-2022.06-SP2_Full64; Runtime version T-2022.06-SP2_Full64;  Jun 20 01:16 2026
 Starting test
 ssssssssssssssssss state moved to idle
 ssssssssssssssssss state moved to idle
@@ -1730,5 +1730,5 @@ $finish called from file "./verif/scoreboard.sv", line 363.
 $finish at simulation time                14435
            V C S   S i m u l a t i o n   R e p o r t 
 Time: 14435
-CPU Time:      0.370 seconds;       Data structure size:   0.1Mb
-Sat Jun 20 01:12:22 2026
+CPU Time:      0.380 seconds;       Data structure size:   0.1Mb
+Sat Jun 20 01:16:21 2026
