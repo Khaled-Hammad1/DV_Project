@@ -139,12 +139,107 @@ task drop_seq_zero_test();
 crc_bytes);
 endtask
 
+
+
+
+task bird_local_max_payload_test();
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  cfg = make_cfg(1'b0, 255, 1, 1);
+
+  for (int i = 0; i < 255; i++) begin
+    payload.push_back(byte'(i));
+  end
+
+  crc_bytes = '{8'hAB, 8'hCD};
+
+  send_packet_cfg("bird_local_max_payload_test",cfg, payload,crc_bytes);
+
+endtask
+  
+
+
+task bird_remote_single_fragment_test();
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  cfg = make_cfg(1'b1, 4, 1, 1);
+
+  
+  payload = '{8'h11, 8'h22, 8'h33, 8'h44};
+
+  crc_bytes = '{8'hAA, 8'h55};
+
+  send_packet_cfg("bird_remote_single_fragment_test",cfg,payload, crc_bytes);
+
+endtask
+
+
+
+task bird_remote_two_fragments_in_order_test();
+
+  bit [31:0] cfg_frag1;
+  bit [31:0] cfg_frag2;
+
+  byte unsigned payload_frag1[$];
+  byte unsigned payload_frag2[$];
+
+  byte unsigned crc_frag1[$];
+  byte unsigned crc_frag2[$];
+
+
+  cfg_frag1 = make_cfg(1'b1, 4, 2, 1);
+
+
+  cfg_frag2 = make_cfg(1'b1, 4, 2, 2);
+
+  payload_frag1 = '{8'h11, 8'h22, 8'h33, 8'h44};
+  payload_frag2 = '{8'h55, 8'h66, 8'h77, 8'h88};
+
+  crc_frag1 = '{8'hA1, 8'hB1};
+  crc_frag2 = '{8'hA2, 8'hB2};
+
+  send_packet_cfg("bird_remote_two_fragments_in_order_test_frag1",cfg_frag1,payload_frag1,crc_frag1);
+
+  send_packet_cfg("bird_remote_two_fragments_in_order_test_frag2",cfg_frag2,payload_frag2,crc_frag2);
+
+endtask
+
+
+
+
+task drop_frag_zero_test();
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  cfg = make_cfg(1'b1, 4, 1, 0);
+
+  payload = '{8'h11, 8'h22, 8'h33, 8'h44};
+  crc_bytes = '{8'hCC, 8'hDD};
+
+  send_packet_cfg("drop_frag_zero_test",cfg,payload, crc_bytes);
+
+endtask
+
+
+
   
   task run();
 	bird_drop_reserved_bits_7_1_nonzero_test();
 	bird_drop_reserved_bits_23_21_nonzero_test();
 	bird_drop_reserved_bits_31_29_nonzero_test();
 	drop_seq_zero_test();
+	 bird_local_max_payload_test();
+         bird_remote_single_fragment_test();
+         bird_remote_two_fragments_in_order_test();
+         drop_frag_zero_test();
 	
     // End markers.
     exp2scb.put(null);
