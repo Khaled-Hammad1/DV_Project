@@ -596,24 +596,26 @@ task random_valid_local_pass_test(int n = 5);
   endtask
 
   task run();
-  random_valid_local_pass_test(100);
-	bird_drop_reserved_bits_7_1_nonzero_test();
-	bird_drop_reserved_bits_23_21_nonzero_test();
-	bird_drop_reserved_bits_31_29_nonzero_test();
-	drop_seq_zero_test();
-	 bird_local_max_payload_test();
-         bird_remote_single_fragment_test();
-         bird_remote_two_fragments_in_order_test();
-         drop_frag_zero_test();
-	drop_payload_len_zero_test(); 
-        local_rdy_low_backpressure_test();
-    	 remote_rdy_low_backpressure_test();
-   	 bird_remote_fragments_out_of_order_test(); 
-	reset_behavior_test();
+    reset_behavior_test();
     in_vld_low_no_transfer_test();
     local_crc_forward_test();
     bird_local_min_payload_test();
+    bird_local_max_payload_test();
     drop_local_seq_num_not_one_test();//bug
+    bird_remote_single_fragment_test();//bug
+    bird_remote_two_fragments_in_order_test();//bug
+    bird_remote_fragments_out_of_order_test();
+    drop_seq_zero_test();//bug
+    drop_frag_zero_test();//bug
+    drop_payload_len_zero_test();
+    bird_drop_reserved_bits_7_1_nonzero_test();//bug
+    bird_drop_reserved_bits_23_21_nonzero_test();//bug
+    bird_drop_reserved_bits_31_29_nonzero_test();//bug
+    local_rdy_low_backpressure_test();//bug
+    remote_rdy_low_backpressure_test();//bug
+    drop_local_seq_num_not_one_test();//bug
+    random_valid_local_pass_test(100);
+
     // End markers.
     exp2scb.put(null);
     gen2drv.put(null);
