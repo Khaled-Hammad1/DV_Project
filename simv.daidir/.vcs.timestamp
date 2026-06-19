@@ -1,5 +1,5 @@
 0
-33
+37
 +itf+/usr/synopsys/vcs/T-2022.06-SP2/linux64/lib/vcsdp_lite.tab
 +vcsd1
 +vpi
@@ -21,6 +21,8 @@
 -Mxcflags= -pipe -fPIC -I/usr/synopsys/vcs/T-2022.06-SP2/include
 -Mxllcflags=
 -P
+-cm
+-cm_dir
 -debug_access+all
 -f flist.f
 -fsdb
@@ -31,9 +33,11 @@
 -sverilog
 /usr/synopsys/vcs/T-2022.06-SP2/linux64/bin/vcs1
 compile.log
+line+cond+tgl+branch+fsm+assert
+coverage_db/bird.vdb
 /usr/synopsys/verdi/T-2022.06-SP2/share/PLI/VCS/LINUX64/verdi.tab
 flist.f
-39
+42
 XDG_SESSION_ID=14074
 XDG_RUNTIME_DIR=/run/user/1359
 XDG_DATA_DIRS=/home/st58/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
@@ -66,6 +70,9 @@ SCL_ROOT=/usr/synopsys/scl/2021.03
 SAED14_PDK=/usr/synopsys/saed/SAED14nm_PDK_12142021/SAED14_PDK
 OVA_UUM=0
 OS_LDFLAGS=
+MFLAGS=
+MAKELEVEL=1
+MAKEFLAGS=
 LESSOPEN=||/usr/bin/lesspipe.sh %s
 LC_ALL=C
 ICC_ROOT=/usr/synopsys/icc2/U-2022.12-SP5
@@ -75,7 +82,7 @@ CORETOOLS=/usr/synopsys/coretools/N-2017.12
 CDESIGNER=/usr/synopsys/syn/R-2020.09-SP5-5
 0
 0
-14
+15
 1781906946 ./verif/testbench.sv
 1781903704 ./verif/test.sv
 1781903704 ./verif/Env.sv
@@ -83,10 +90,11 @@ CDESIGNER=/usr/synopsys/syn/R-2020.09-SP5-5
 1781903740 ./verif/scoreboard.sv
 1781626710 ./verif/Monitor.sv
 1781803601 ./verif/driver.sv
-1781906764 ./verif/generater.sv
+1781907821 ./verif/generater.sv
 1781903704 ./verif/Transaction.sv
 1781768344 ./verif/interface.sv
 1781392196 ./design/Brid.sv
+1669781163 /usr/synopsys/vcs/T-2022.06-SP2/include/cm_vcsd.tab
 1781906532 flist.f
 1669114307 /usr/synopsys/verdi/T-2022.06-SP2/share/PLI/VCS/LINUX64/verdi.tab
 1669781155 /usr/synopsys/vcs/T-2022.06-SP2/linux64/lib/vcsdp_lite.tab
@@ -95,5 +103,5 @@ CDESIGNER=/usr/synopsys/syn/R-2020.09-SP5-5
 1669782209 /usr/synopsys/vcs/T-2022.06-SP2/linux64/lib/liberrorinf.so
 1669782120 /usr/synopsys/vcs/T-2022.06-SP2/linux64/lib/libsnpsmalloc.so
 1669782200 /usr/synopsys/vcs/T-2022.06-SP2/linux64/lib/libvfs.so
-1781907092 simv.daidir
+1781910266 simv.daidir
 -1 partitionlib

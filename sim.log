@@ -1,1026 +1,58 @@
-Command: /home/st58/BIRD_1220523/./simv -l sim.log
+Command: /home/st58/BIRD_1220523/./simv -cm line+cond+tgl+branch+fsm+assert -cm_dir coverage_db/bird.vdb -l sim.log
 Chronologic VCS simulator copyright 1991-2022
 Contains Synopsys proprietary information.
-Compiler version T-2022.06-SP2_Full64; Runtime version T-2022.06-SP2_Full64;  Jun 20 01:16 2026
+Compiler version T-2022.06-SP2_Full64; Runtime version T-2022.06-SP2_Full64;  Jun 20 02:04 2026
 Starting test
 ssssssssssssssssss state moved to idle
 ssssssssssssssssss state moved to idle
 ssssssssssssssssss state moved to idle
 ssssssssssssssssss state moved to idle
 ssssssssssssssssss state moved to idle
-[SCB] Expected LOCAL packet: random_valid_local_passtest0_copy bytes=3
-==================== Delete cur_frag_payload =========== idle state now
-push new local pkt first byte e6
-ssssssssssssssssss state moved to crc
-[SCB] Expected LOCAL packet: random_valid_local_passtest1_copy bytes=6
-                  85 .........................crc_left 2  entered state moved to crc 0
-push crc byte 0
-                  95 .........................crc_left 1  entered state moved to crc 0
-push crc byte 0
 ssssssssssssssssss state moved to idle
-[SCB] LOCAL PASS | data=0xe6
-[SCB] LOCAL PASS | data=0x00
-==================== Delete cur_frag_payload =========== idle state now
-push new local pkt first byte df
-ssssssssssssssssss state moved to payload
-[SCB] LOCAL PASS | data=0x00
-push payload byte ab
-                 135 .........................crc_left 2  entered state moved to crc 64
-push crc byte 64
-[SCB] LOCAL PASS | data=0xdf
-                 145 .........................crc_left 1  entered state moved to crc 16
-push crc byte 16
 ssssssssssssssssss state moved to idle
-[SCB] LOCAL PASS | data=0xab
-[SCB] Expected LOCAL packet: random_valid_local_passtest2_copy bytes=5
-==================== Delete cur_frag_payload =========== idle state now
-push new local pkt first byte 0
-ssssssssssssssssss state moved to payload
-[SCB] LOCAL PASS | data=0x64
-push payload byte 0
-[SCB] LOCAL PASS | data=0x16
-[SCB] LOCAL PASS | data=0x00
-                 185 .........................crc_left 2  entered state moved to crc 82
-push crc byte 82
-[SCB] LOCAL PASS | data=0x00
-                 195 .........................crc_left 1  entered state moved to crc 29
-push crc byte 29
 ssssssssssssssssss state moved to idle
+ssssssssssssssssss state moved to idle
+[SCB] Expected LOCAL packet: local_crc_forward_test_copy bytes=6
 ==================== Delete cur_frag_payload =========== idle state now
-push new local pkt first byte c6
+push new local pkt first byte aa
 ssssssssssssssssss state moved to payload
-[SCB] LOCAL PASS | data=0x82
-[SCB] Expected LOCAL packet: random_valid_local_passtest3_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x29
-push payload byte 0
-[SCB] LOCAL PASS | data=0xc6
-[SCB] LOCAL PASS | data=0x00
-push payload byte 6
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest4_copy bytes=4
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x06
-[SCB] LOCAL PASS | data=0x00
-push payload byte bd
-[SCB] LOCAL PASS | data=0x00
-push payload byte d1
-[SCB] Expected LOCAL packet: random_valid_local_passtest5_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0xbd
-push payload byte 0
-[SCB] LOCAL PASS | data=0xd1
-[SCB] LOCAL PASS | data=0x00
-push payload byte 90
-[SCB] LOCAL PASS | data=0x00
-push payload byte a2
-push payload byte c
-[SCB] LOCAL PASS | data=0x90
-push payload byte 96
-[SCB] LOCAL PASS | data=0xa2
-[SCB] Expected LOCAL packet: random_valid_local_passtest6_copy bytes=4
-push payload byte 0
-[SCB] LOCAL PASS | data=0x0c
-push payload byte 0
-[SCB] LOCAL PASS | data=0x96
-[SCB] LOCAL PASS | data=0x00
-push payload byte da
-[SCB] LOCAL PASS | data=0x00
-push payload byte 2c
-[SCB] Expected LOCAL packet: random_valid_local_passtest7_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0xda
-push payload byte 0
-[SCB] LOCAL PASS | data=0x2c
-[SCB] LOCAL PASS | data=0x00
-push payload byte a0
-[SCB] LOCAL PASS | data=0x00
-push payload byte ad
-push payload byte dc
-[SCB] LOCAL PASS | data=0xa0
-[SCB] Expected LOCAL packet: random_valid_local_passtest8_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0xad
-push payload byte 0
-[SCB] LOCAL PASS | data=0xdc
-[SCB] LOCAL PASS | data=0x00
-push payload byte 27
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest9_copy bytes=4
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x27
-[SCB] LOCAL PASS | data=0x00
-push payload byte a4
-[SCB] LOCAL PASS | data=0x00
-push payload byte 97
-[SCB] Expected LOCAL packet: random_valid_local_passtest10_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0xa4
-push payload byte 0
-[SCB] LOCAL PASS | data=0x97
-[SCB] LOCAL PASS | data=0x00
-push payload byte 89
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest11_copy bytes=4
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x89
-[SCB] LOCAL PASS | data=0x00
-push payload byte 4b
-[SCB] LOCAL PASS | data=0x00
-push payload byte 7b
-[SCB] Expected LOCAL packet: random_valid_local_passtest12_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0x4b
-push payload byte 0
-[SCB] LOCAL PASS | data=0x7b
-[SCB] LOCAL PASS | data=0x00
-push payload byte e2
-[SCB] LOCAL PASS | data=0x00
-push payload byte 4e
-push payload byte f9
-[SCB] LOCAL PASS | data=0xe2
-[SCB] Expected LOCAL packet: random_valid_local_passtest13_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0x4e
-push payload byte 0
-[SCB] LOCAL PASS | data=0xf9
-[SCB] LOCAL PASS | data=0x00
-push payload byte da
-[SCB] LOCAL PASS | data=0x00
-push payload byte e3
-push payload byte 9
-[SCB] LOCAL PASS | data=0xda
-push payload byte e7
-[SCB] LOCAL PASS | data=0xe3
-[SCB] Expected LOCAL packet: random_valid_local_passtest14_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x09
-push payload byte 0
-[SCB] LOCAL PASS | data=0xe7
-[SCB] LOCAL PASS | data=0x00
-push payload byte fa
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest15_copy bytes=5
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0xfa
-[SCB] LOCAL PASS | data=0x00
-push payload byte 2
-[SCB] LOCAL PASS | data=0x00
-push payload byte 88
-push payload byte 9b
-[SCB] LOCAL PASS | data=0x02
-[SCB] Expected LOCAL packet: random_valid_local_passtest16_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0x88
-push payload byte 0
-[SCB] LOCAL PASS | data=0x9b
-[SCB] LOCAL PASS | data=0x00
-push payload byte f0
-[SCB] LOCAL PASS | data=0x00
-push payload byte bd
-push payload byte 56
-[SCB] LOCAL PASS | data=0xf0
-push payload byte c7
-[SCB] LOCAL PASS | data=0xbd
-[SCB] Expected LOCAL packet: random_valid_local_passtest17_copy bytes=4
-push payload byte 0
-[SCB] LOCAL PASS | data=0x56
-push payload byte 0
-[SCB] LOCAL PASS | data=0xc7
-[SCB] LOCAL PASS | data=0x00
-push payload byte 59
-[SCB] LOCAL PASS | data=0x00
-push payload byte 94
-[SCB] Expected LOCAL packet: random_valid_local_passtest18_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0x59
-push payload byte 0
-[SCB] LOCAL PASS | data=0x94
-[SCB] LOCAL PASS | data=0x00
-push payload byte 44
-[SCB] LOCAL PASS | data=0x00
-push payload byte f6
-push payload byte 41
-[SCB] LOCAL PASS | data=0x44
-[SCB] Expected LOCAL packet: random_valid_local_passtest19_copy bytes=4
-push payload byte 0
-[SCB] LOCAL PASS | data=0xf6
-push payload byte 0
-[SCB] LOCAL PASS | data=0x41
-[SCB] LOCAL PASS | data=0x00
-push payload byte 2b
-[SCB] LOCAL PASS | data=0x00
-push payload byte 96
-[SCB] Expected LOCAL packet: random_valid_local_passtest20_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x2b
-push payload byte 0
-[SCB] LOCAL PASS | data=0x96
-[SCB] LOCAL PASS | data=0x00
-push payload byte a8
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest21_copy bytes=4
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0xa8
-[SCB] LOCAL PASS | data=0x00
-push payload byte 6f
-[SCB] LOCAL PASS | data=0x00
-push payload byte 1f
-[SCB] Expected LOCAL packet: random_valid_local_passtest22_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0x6f
-push payload byte 0
-[SCB] LOCAL PASS | data=0x1f
-[SCB] LOCAL PASS | data=0x00
-push payload byte 89
-[SCB] LOCAL PASS | data=0x00
-push payload byte 38
-push payload byte da
-[SCB] LOCAL PASS | data=0x89
-push payload byte f5
-[SCB] LOCAL PASS | data=0x38
-[SCB] Expected LOCAL packet: random_valid_local_passtest23_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0xda
-push payload byte 0
-[SCB] LOCAL PASS | data=0xf5
-[SCB] LOCAL PASS | data=0x00
-push payload byte 10
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest24_copy bytes=5
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x10
-[SCB] LOCAL PASS | data=0x00
-push payload byte a
-[SCB] LOCAL PASS | data=0x00
-push payload byte 18
-push payload byte 10
-[SCB] LOCAL PASS | data=0x0a
-[SCB] Expected LOCAL packet: random_valid_local_passtest25_copy bytes=4
-push payload byte 0
-[SCB] LOCAL PASS | data=0x18
-push payload byte 0
-[SCB] LOCAL PASS | data=0x10
-[SCB] LOCAL PASS | data=0x00
-push payload byte ff
-[SCB] LOCAL PASS | data=0x00
-push payload byte f2
-[SCB] Expected LOCAL packet: random_valid_local_passtest26_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0xff
-push payload byte 0
-[SCB] LOCAL PASS | data=0xf2
-[SCB] LOCAL PASS | data=0x00
-push payload byte 26
-[SCB] LOCAL PASS | data=0x00
-push payload byte 85
-push payload byte 43
-[SCB] LOCAL PASS | data=0x26
-push payload byte 37
-[SCB] LOCAL PASS | data=0x85
-[SCB] Expected LOCAL packet: random_valid_local_passtest27_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x43
-push payload byte 0
-[SCB] LOCAL PASS | data=0x37
-[SCB] LOCAL PASS | data=0x00
-push payload byte 3f
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest28_copy bytes=5
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x3f
-[SCB] LOCAL PASS | data=0x00
-push payload byte 8c
-[SCB] LOCAL PASS | data=0x00
-push payload byte a8
-push payload byte 79
-[SCB] LOCAL PASS | data=0x8c
-[SCB] Expected LOCAL packet: random_valid_local_passtest29_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0xa8
-push payload byte 0
-[SCB] LOCAL PASS | data=0x79
-[SCB] LOCAL PASS | data=0x00
-push payload byte 87
-[SCB] LOCAL PASS | data=0x00
-push payload byte ee
-push payload byte b
-[SCB] LOCAL PASS | data=0x87
-[SCB] Expected LOCAL packet: random_valid_local_passtest30_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0xee
-push payload byte 0
-[SCB] LOCAL PASS | data=0x0b
-[SCB] LOCAL PASS | data=0x00
-push payload byte 89
-[SCB] LOCAL PASS | data=0x00
-push payload byte b6
-push payload byte 5e
-[SCB] LOCAL PASS | data=0x89
-[SCB] Expected LOCAL packet: random_valid_local_passtest31_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0xb6
-push payload byte 0
-[SCB] LOCAL PASS | data=0x5e
-[SCB] LOCAL PASS | data=0x00
-push payload byte 75
-[SCB] LOCAL PASS | data=0x00
-push payload byte c9
-push payload byte da
-[SCB] LOCAL PASS | data=0x75
-[SCB] Expected LOCAL packet: random_valid_local_passtest32_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0xc9
-push payload byte 0
-[SCB] LOCAL PASS | data=0xda
-[SCB] LOCAL PASS | data=0x00
-push payload byte 77
-[SCB] LOCAL PASS | data=0x00
-push payload byte 86
-push payload byte 2f
-[SCB] LOCAL PASS | data=0x77
-push payload byte 9b
-[SCB] LOCAL PASS | data=0x86
-[SCB] Expected LOCAL packet: random_valid_local_passtest33_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x2f
-push payload byte 0
-[SCB] LOCAL PASS | data=0x9b
-[SCB] LOCAL PASS | data=0x00
-push payload byte e6
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest34_copy bytes=3
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0xe6
-[SCB] LOCAL PASS | data=0x00
-push payload byte a6
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest35_copy bytes=3
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0xa6
-[SCB] LOCAL PASS | data=0x00
-push payload byte d8
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest36_copy bytes=5
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0xd8
-[SCB] LOCAL PASS | data=0x00
-push payload byte d6
-[SCB] LOCAL PASS | data=0x00
-push payload byte 76
-push payload byte 65
-[SCB] LOCAL PASS | data=0xd6
-[SCB] Expected LOCAL packet: random_valid_local_passtest37_copy bytes=4
-push payload byte 0
-[SCB] LOCAL PASS | data=0x76
-push payload byte 0
-[SCB] LOCAL PASS | data=0x65
-[SCB] LOCAL PASS | data=0x00
-push payload byte 99
-[SCB] LOCAL PASS | data=0x00
-push payload byte 69
-[SCB] Expected LOCAL packet: random_valid_local_passtest38_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0x99
-push payload byte 0
-[SCB] LOCAL PASS | data=0x69
-[SCB] LOCAL PASS | data=0x00
-push payload byte be
-[SCB] LOCAL PASS | data=0x00
-push payload byte 6d
-push payload byte 61
-[SCB] LOCAL PASS | data=0xbe
-[SCB] Expected LOCAL packet: random_valid_local_passtest39_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x6d
-push payload byte 0
-[SCB] LOCAL PASS | data=0x61
-[SCB] LOCAL PASS | data=0x00
-push payload byte 46
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest40_copy bytes=5
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x46
-[SCB] LOCAL PASS | data=0x00
-push payload byte 77
-[SCB] LOCAL PASS | data=0x00
-push payload byte 39
-push payload byte b6
-[SCB] LOCAL PASS | data=0x77
-[SCB] Expected LOCAL packet: random_valid_local_passtest41_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x39
-push payload byte 0
-[SCB] LOCAL PASS | data=0xb6
-[SCB] LOCAL PASS | data=0x00
-push payload byte 56
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest42_copy bytes=6
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x56
-[SCB] LOCAL PASS | data=0x00
-push payload byte 7f
-[SCB] LOCAL PASS | data=0x00
-push payload byte cc
-push payload byte 24
-[SCB] LOCAL PASS | data=0x7f
-push payload byte 40
+push payload byte bb
+                 225 .........................crc_left 2  entered state moved to crc cc
+push crc byte cc
+[SCB] LOCAL PASS | data=0xaa
+                 235 .........................crc_left 1  entered state moved to crc dd
+push crc byte dd
+ssssssssssssssssss state moved to idle
+[SCB] LOCAL PASS | data=0xbb
+[SCB] Expected LOCAL packet: bird_local_min_payload_test_copy bytes=3
+==================== Delete cur_frag_payload =========== idle state now
+push new local pkt first byte 12
+ssssssssssssssssss state moved to payload
 [SCB] LOCAL PASS | data=0xcc
-[SCB] Expected LOCAL packet: random_valid_local_passtest43_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0x24
-push payload byte 0
-[SCB] LOCAL PASS | data=0x40
-[SCB] LOCAL PASS | data=0x00
-push payload byte 36
-[SCB] LOCAL PASS | data=0x00
-push payload byte f2
-push payload byte 9b
-[SCB] LOCAL PASS | data=0x36
-push payload byte 8
-[SCB] LOCAL PASS | data=0xf2
-[SCB] Expected LOCAL packet: random_valid_local_passtest44_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x9b
-push payload byte 0
-[SCB] LOCAL PASS | data=0x08
-[SCB] LOCAL PASS | data=0x00
-push payload byte bc
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest45_copy bytes=4
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0xbc
-[SCB] LOCAL PASS | data=0x00
-push payload byte 8f
-[SCB] LOCAL PASS | data=0x00
-push payload byte 72
-[SCB] Expected LOCAL packet: random_valid_local_passtest46_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0x8f
-push payload byte 0
-[SCB] LOCAL PASS | data=0x72
-[SCB] LOCAL PASS | data=0x00
-push payload byte 16
-[SCB] LOCAL PASS | data=0x00
-push payload byte 2f
-push payload byte be
-[SCB] LOCAL PASS | data=0x16
-push payload byte 7c
-[SCB] LOCAL PASS | data=0x2f
-[SCB] Expected LOCAL packet: random_valid_local_passtest47_copy bytes=4
-push payload byte 0
-[SCB] LOCAL PASS | data=0xbe
-push payload byte 0
-[SCB] LOCAL PASS | data=0x7c
-[SCB] LOCAL PASS | data=0x00
-push payload byte 68
-[SCB] LOCAL PASS | data=0x00
-push payload byte 41
-[SCB] Expected LOCAL packet: random_valid_local_passtest48_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x68
-push payload byte 0
-[SCB] LOCAL PASS | data=0x41
-[SCB] LOCAL PASS | data=0x00
-push payload byte 6
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest49_copy bytes=6
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x06
-[SCB] LOCAL PASS | data=0x00
-push payload byte 96
-[SCB] LOCAL PASS | data=0x00
-push payload byte 88
-push payload byte 53
-[SCB] LOCAL PASS | data=0x96
-push payload byte 19
-[SCB] LOCAL PASS | data=0x88
-[SCB] Expected LOCAL packet: random_valid_local_passtest50_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0x53
-push payload byte 0
-[SCB] LOCAL PASS | data=0x19
-[SCB] LOCAL PASS | data=0x00
-push payload byte eb
-[SCB] LOCAL PASS | data=0x00
-push payload byte 2b
-push payload byte b3
-[SCB] LOCAL PASS | data=0xeb
-push payload byte b7
-[SCB] LOCAL PASS | data=0x2b
-[SCB] Expected LOCAL packet: random_valid_local_passtest51_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0xb3
-push payload byte 0
-[SCB] LOCAL PASS | data=0xb7
-[SCB] LOCAL PASS | data=0x00
-push payload byte 4a
-[SCB] LOCAL PASS | data=0x00
-push payload byte 1a
-push payload byte da
-[SCB] LOCAL PASS | data=0x4a
-push payload byte 72
-[SCB] LOCAL PASS | data=0x1a
-[SCB] Expected LOCAL packet: random_valid_local_passtest52_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0xda
-push payload byte 0
-[SCB] LOCAL PASS | data=0x72
-[SCB] LOCAL PASS | data=0x00
-push payload byte 96
-[SCB] LOCAL PASS | data=0x00
-push payload byte 3b
-push payload byte 8a
-[SCB] LOCAL PASS | data=0x96
-[SCB] Expected LOCAL packet: random_valid_local_passtest53_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0x3b
-push payload byte 0
-[SCB] LOCAL PASS | data=0x8a
-[SCB] LOCAL PASS | data=0x00
-push payload byte 93
-[SCB] LOCAL PASS | data=0x00
-push payload byte 1b
-push payload byte be
-[SCB] LOCAL PASS | data=0x93
-push payload byte 28
-[SCB] LOCAL PASS | data=0x1b
-[SCB] Expected LOCAL packet: random_valid_local_passtest54_copy bytes=4
-push payload byte 0
-[SCB] LOCAL PASS | data=0xbe
-push payload byte 0
-[SCB] LOCAL PASS | data=0x28
-[SCB] LOCAL PASS | data=0x00
-push payload byte ae
-[SCB] LOCAL PASS | data=0x00
 push payload byte 34
-[SCB] Expected LOCAL packet: random_valid_local_passtest55_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0xae
-push payload byte 0
-[SCB] LOCAL PASS | data=0x34
-[SCB] LOCAL PASS | data=0x00
-push payload byte f
-[SCB] LOCAL PASS | data=0x00
-push payload byte a5
-push payload byte e8
-[SCB] LOCAL PASS | data=0x0f
-[SCB] Expected LOCAL packet: random_valid_local_passtest56_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0xa5
-push payload byte 0
-[SCB] LOCAL PASS | data=0xe8
-[SCB] LOCAL PASS | data=0x00
-push payload byte dd
-[SCB] LOCAL PASS | data=0x00
-push payload byte d
-push payload byte c8
 [SCB] LOCAL PASS | data=0xdd
-[SCB] Expected LOCAL packet: random_valid_local_passtest57_copy bytes=4
-push payload byte 0
-[SCB] LOCAL PASS | data=0x0d
-push payload byte 0
-[SCB] LOCAL PASS | data=0xc8
-[SCB] LOCAL PASS | data=0x00
-push payload byte b0
-[SCB] LOCAL PASS | data=0x00
-push payload byte 31
-[SCB] Expected LOCAL packet: random_valid_local_passtest58_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0xb0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x31
-[SCB] LOCAL PASS | data=0x00
-push payload byte bd
-[SCB] LOCAL PASS | data=0x00
-push payload byte 70
-push payload byte ad
-[SCB] LOCAL PASS | data=0xbd
-push payload byte 7d
-[SCB] LOCAL PASS | data=0x70
-[SCB] Expected LOCAL packet: random_valid_local_passtest59_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0xad
-push payload byte 0
-[SCB] LOCAL PASS | data=0x7d
-[SCB] LOCAL PASS | data=0x00
-push payload byte 97
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest60_copy bytes=4
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x97
-[SCB] LOCAL PASS | data=0x00
-push payload byte ad
-[SCB] LOCAL PASS | data=0x00
-push payload byte 8f
-[SCB] Expected LOCAL packet: random_valid_local_passtest61_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0xad
-push payload byte 0
-[SCB] LOCAL PASS | data=0x8f
-[SCB] LOCAL PASS | data=0x00
-push payload byte 9f
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest62_copy bytes=6
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x9f
-[SCB] LOCAL PASS | data=0x00
-push payload byte d3
-[SCB] LOCAL PASS | data=0x00
-push payload byte 56
-push payload byte 93
-[SCB] LOCAL PASS | data=0xd3
-push payload byte 90
-[SCB] LOCAL PASS | data=0x56
-[SCB] Expected LOCAL packet: random_valid_local_passtest63_copy bytes=4
-push payload byte 0
-[SCB] LOCAL PASS | data=0x93
-push payload byte 0
-[SCB] LOCAL PASS | data=0x90
-[SCB] LOCAL PASS | data=0x00
-push payload byte c8
-[SCB] LOCAL PASS | data=0x00
-push payload byte c1
-[SCB] Expected LOCAL packet: random_valid_local_passtest64_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0xc8
-push payload byte 0
-[SCB] LOCAL PASS | data=0xc1
-[SCB] LOCAL PASS | data=0x00
-push payload byte 99
-[SCB] LOCAL PASS | data=0x00
-push payload byte 34
-push payload byte f5
-[SCB] LOCAL PASS | data=0x99
-[SCB] Expected LOCAL packet: random_valid_local_passtest65_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0x34
-push payload byte 0
-[SCB] LOCAL PASS | data=0xf5
-[SCB] LOCAL PASS | data=0x00
-push payload byte 1d
-[SCB] LOCAL PASS | data=0x00
-push payload byte 2b
-push payload byte ca
-[SCB] LOCAL PASS | data=0x1d
-[SCB] Expected LOCAL packet: random_valid_local_passtest66_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0x2b
-push payload byte 0
-[SCB] LOCAL PASS | data=0xca
-[SCB] LOCAL PASS | data=0x00
-push payload byte 94
-[SCB] LOCAL PASS | data=0x00
-push payload byte 17
-push payload byte 85
-[SCB] LOCAL PASS | data=0x94
-push payload byte 16
-[SCB] LOCAL PASS | data=0x17
-[SCB] Expected LOCAL packet: random_valid_local_passtest67_copy bytes=4
-push payload byte 0
-[SCB] LOCAL PASS | data=0x85
-push payload byte 0
-[SCB] LOCAL PASS | data=0x16
-[SCB] LOCAL PASS | data=0x00
-push payload byte da
-[SCB] LOCAL PASS | data=0x00
-push payload byte 5f
-[SCB] Expected LOCAL packet: random_valid_local_passtest68_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0xda
-push payload byte 0
-[SCB] LOCAL PASS | data=0x5f
-[SCB] LOCAL PASS | data=0x00
-push payload byte 77
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest69_copy bytes=6
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x77
-[SCB] LOCAL PASS | data=0x00
-push payload byte e0
-[SCB] LOCAL PASS | data=0x00
-push payload byte 6f
-push payload byte de
-[SCB] LOCAL PASS | data=0xe0
-push payload byte 92
-[SCB] LOCAL PASS | data=0x6f
-[SCB] Expected LOCAL packet: random_valid_local_passtest70_copy bytes=4
-push payload byte 0
-[SCB] LOCAL PASS | data=0xde
-push payload byte 0
-[SCB] LOCAL PASS | data=0x92
-[SCB] LOCAL PASS | data=0x00
-push payload byte 5f
-[SCB] LOCAL PASS | data=0x00
-push payload byte b6
-[SCB] Expected LOCAL packet: random_valid_local_passtest71_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x5f
-push payload byte 0
-[SCB] LOCAL PASS | data=0xb6
-[SCB] LOCAL PASS | data=0x00
-push payload byte b9
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest72_copy bytes=3
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0xb9
-[SCB] LOCAL PASS | data=0x00
-push payload byte fb
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest73_copy bytes=5
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0xfb
-[SCB] LOCAL PASS | data=0x00
-push payload byte 9
-[SCB] LOCAL PASS | data=0x00
-push payload byte 35
-push payload byte bf
-[SCB] LOCAL PASS | data=0x09
-[SCB] Expected LOCAL packet: random_valid_local_passtest74_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x35
-push payload byte 0
-[SCB] LOCAL PASS | data=0xbf
-[SCB] LOCAL PASS | data=0x00
-push payload byte 54
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest75_copy bytes=4
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x54
-[SCB] LOCAL PASS | data=0x00
-push payload byte c8
-[SCB] LOCAL PASS | data=0x00
-push payload byte ce
-[SCB] Expected LOCAL packet: random_valid_local_passtest76_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0xc8
-push payload byte 0
-[SCB] LOCAL PASS | data=0xce
-[SCB] LOCAL PASS | data=0x00
-push payload byte 12
-[SCB] LOCAL PASS | data=0x00
-push payload byte ee
-push payload byte 78
 [SCB] LOCAL PASS | data=0x12
-[SCB] Expected LOCAL packet: random_valid_local_passtest77_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0xee
-push payload byte 0
-[SCB] LOCAL PASS | data=0x78
-[SCB] LOCAL PASS | data=0x00
-push payload byte 55
-[SCB] LOCAL PASS | data=0x00
-push payload byte 36
-push payload byte f2
-[SCB] LOCAL PASS | data=0x55
-push payload byte 40
-[SCB] LOCAL PASS | data=0x36
-[SCB] Expected LOCAL packet: random_valid_local_passtest78_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0xf2
-push payload byte 0
-[SCB] LOCAL PASS | data=0x40
-[SCB] LOCAL PASS | data=0x00
-push payload byte 3b
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest79_copy bytes=3
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x3b
-[SCB] LOCAL PASS | data=0x00
-push payload byte 4b
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest80_copy bytes=5
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x4b
-[SCB] LOCAL PASS | data=0x00
-push payload byte 82
-[SCB] LOCAL PASS | data=0x00
-push payload byte a
-push payload byte 8a
-[SCB] LOCAL PASS | data=0x82
-[SCB] Expected LOCAL packet: random_valid_local_passtest81_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0x0a
-push payload byte 0
-[SCB] LOCAL PASS | data=0x8a
-[SCB] LOCAL PASS | data=0x00
-push payload byte 15
-[SCB] LOCAL PASS | data=0x00
-push payload byte 94
-push payload byte 51
-[SCB] LOCAL PASS | data=0x15
-push payload byte 52
-[SCB] LOCAL PASS | data=0x94
-[SCB] Expected LOCAL packet: random_valid_local_passtest82_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x51
-push payload byte 0
-[SCB] LOCAL PASS | data=0x52
-[SCB] LOCAL PASS | data=0x00
-push payload byte e1
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest83_copy bytes=4
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0xe1
-[SCB] LOCAL PASS | data=0x00
-push payload byte b
-[SCB] LOCAL PASS | data=0x00
-push payload byte dc
-[SCB] Expected LOCAL packet: random_valid_local_passtest84_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x0b
-push payload byte 0
-[SCB] LOCAL PASS | data=0xdc
-[SCB] LOCAL PASS | data=0x00
-push payload byte 7a
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest85_copy bytes=4
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x7a
-[SCB] LOCAL PASS | data=0x00
-push payload byte cf
-[SCB] LOCAL PASS | data=0x00
-push payload byte e8
-[SCB] Expected LOCAL packet: random_valid_local_passtest86_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0xcf
-push payload byte 0
-[SCB] LOCAL PASS | data=0xe8
-[SCB] LOCAL PASS | data=0x00
-push payload byte c
-[SCB] LOCAL PASS | data=0x00
-push payload byte c8
-push payload byte 73
-[SCB] LOCAL PASS | data=0x0c
-[SCB] Expected LOCAL packet: random_valid_local_passtest87_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0xc8
-push payload byte 0
-[SCB] LOCAL PASS | data=0x73
-[SCB] LOCAL PASS | data=0x00
-push payload byte 97
-[SCB] LOCAL PASS | data=0x00
-push payload byte 92
-push payload byte e5
-[SCB] LOCAL PASS | data=0x97
-[SCB] Expected LOCAL packet: random_valid_local_passtest88_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0x92
-push payload byte 0
-[SCB] LOCAL PASS | data=0xe5
-[SCB] LOCAL PASS | data=0x00
-push payload byte 40
-[SCB] LOCAL PASS | data=0x00
-push payload byte 8b
-push payload byte 8e
-[SCB] LOCAL PASS | data=0x40
-[SCB] Expected LOCAL packet: random_valid_local_passtest89_copy bytes=4
-push payload byte 0
-[SCB] LOCAL PASS | data=0x8b
-push payload byte 0
-[SCB] LOCAL PASS | data=0x8e
-[SCB] LOCAL PASS | data=0x00
-push payload byte e4
-[SCB] LOCAL PASS | data=0x00
-push payload byte 3e
-[SCB] Expected LOCAL packet: random_valid_local_passtest90_copy bytes=4
-push payload byte 0
-[SCB] LOCAL PASS | data=0xe4
-push payload byte 0
-[SCB] LOCAL PASS | data=0x3e
-[SCB] LOCAL PASS | data=0x00
-push payload byte 3c
-[SCB] LOCAL PASS | data=0x00
-push payload byte 90
-[SCB] Expected LOCAL packet: random_valid_local_passtest91_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x3c
-push payload byte 0
-[SCB] LOCAL PASS | data=0x90
-[SCB] LOCAL PASS | data=0x00
-push payload byte 74
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest92_copy bytes=5
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0x74
-[SCB] LOCAL PASS | data=0x00
-push payload byte ee
-[SCB] LOCAL PASS | data=0x00
-push payload byte 88
-push payload byte 7f
-[SCB] LOCAL PASS | data=0xee
-[SCB] Expected LOCAL packet: random_valid_local_passtest93_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0x88
-push payload byte 0
-[SCB] LOCAL PASS | data=0x7f
-[SCB] LOCAL PASS | data=0x00
-push payload byte a4
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest94_copy bytes=5
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0xa4
-[SCB] LOCAL PASS | data=0x00
-push payload byte fa
-[SCB] LOCAL PASS | data=0x00
-push payload byte 9b
-push payload byte 18
-[SCB] LOCAL PASS | data=0xfa
-[SCB] Expected LOCAL packet: random_valid_local_passtest95_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0x9b
-push payload byte 0
-[SCB] LOCAL PASS | data=0x18
-[SCB] LOCAL PASS | data=0x00
-push payload byte ec
-[SCB] LOCAL PASS | data=0x00
-push payload byte c2
-push payload byte 1f
-[SCB] LOCAL PASS | data=0xec
-[SCB] Expected LOCAL packet: random_valid_local_passtest96_copy bytes=3
-push payload byte 0
-[SCB] LOCAL PASS | data=0xc2
-push payload byte 0
-[SCB] LOCAL PASS | data=0x1f
-[SCB] LOCAL PASS | data=0x00
-push payload byte e7
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected LOCAL packet: random_valid_local_passtest97_copy bytes=6
-push payload byte 0
-push payload byte 0
-[SCB] LOCAL PASS | data=0xe7
-[SCB] LOCAL PASS | data=0x00
-push payload byte 34
-[SCB] LOCAL PASS | data=0x00
-push payload byte ba
-push payload byte e
+                 275 .........................crc_left 2  entered state moved to crc a5
+push crc byte a5
 [SCB] LOCAL PASS | data=0x34
-push payload byte 74
-[SCB] LOCAL PASS | data=0xba
-[SCB] Expected LOCAL packet: random_valid_local_passtest98_copy bytes=6
-push payload byte 0
-[SCB] LOCAL PASS | data=0x0e
-push payload byte 0
-[SCB] LOCAL PASS | data=0x74
-[SCB] LOCAL PASS | data=0x00
-push payload byte d7
-[SCB] LOCAL PASS | data=0x00
-push payload byte 10
-push payload byte 7d
-[SCB] LOCAL PASS | data=0xd7
-push payload byte 57
-[SCB] LOCAL PASS | data=0x10
-[SCB] Expected LOCAL packet: random_valid_local_passtest99_copy bytes=5
-push payload byte 0
-[SCB] LOCAL PASS | data=0x7d
-push payload byte 0
-[SCB] LOCAL PASS | data=0x57
-[SCB] LOCAL PASS | data=0x00
-push payload byte a1
-[SCB] LOCAL PASS | data=0x00
-push payload byte 85
-push payload byte 63
-[SCB] LOCAL PASS | data=0xa1
-[SCB] Expected DROP packet: bird_drop_reserved_bits_7_1_nonzero_test_copy cfg=0x01010402 expected_drop_cnt=1
-push payload byte 0
-[SCB] LOCAL PASS | data=0x85
-push payload byte 0
-[SCB] LOCAL PASS | data=0x63
-[SCB] LOCAL PASS | data=0x00
-[SCB] LOCAL PASS | data=0x00
-[SCB] Expected DROP packet: bird_drop_reserved_bits_23_21_nonzero_test_copy cfg=0x01210400 expected_drop_cnt=2
-[SCB] Expected DROP packet: bird_drop_reserved_bits_31_29_nonzero_test_copy cfg=0x21010400 expected_drop_cnt=3
-[SCB] Expected DROP packet: drop_seq_zero_test_copy cfg=0x00010401 expected_drop_cnt=4
 [SCB] Expected LOCAL packet: bird_local_max_payload_test_copy bytes=257
-push payload byte 0
-push payload byte 1
-push payload byte 2
+                 285 .........................crc_left 1  entered state moved to crc 5a
+push crc byte 5a
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+push new local pkt first byte c3
+ssssssssssssssssss state moved to crc
+[SCB] LOCAL PASS | data=0xa5
+[SCB] LOCAL PASS | data=0x5a
+                 315 .........................crc_left 2  entered state moved to crc 0
+push crc byte 0
+[SCB] LOCAL PASS | data=0xc3
+                 325 .........................crc_left 1  entered state moved to crc 1
+push crc byte 1
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+push new local pkt first byte 2
+ssssssssssssssssss state moved to payload
 [SCB] LOCAL PASS | data=0x00
 push payload byte 3
 [SCB] LOCAL PASS | data=0x01
@@ -1526,209 +558,820 @@ push payload byte fd
 [SCB] LOCAL PASS | data=0xfb
 push payload byte fe
 [SCB] LOCAL PASS | data=0xfc
-[SCB] Expected REMOTE packet: bird_remote_single_fragment_test_copy seq=1 frag=1 payload_bytes=4
-push payload byte ab
+[SCB] Expected DROP packet: drop_local_seq_num_not_one_test_copy cfg=0x02010400 expected_drop_cnt=1
+                2865 .........................crc_left 2  entered state moved to crc ab
+push crc byte ab
 [SCB] LOCAL PASS | data=0xfd
-push payload byte cd
+                2875 .........................crc_left 1  entered state moved to crc cd
+push crc byte cd
+ssssssssssssssssss state moved to idle
 [SCB] LOCAL PASS | data=0xfe
 [SCB] LOCAL PASS | data=0xab
-push payload byte 11
+==================== Delete cur_frag_payload =========== idle state now
+rx_drop ..........................
+ssssssssssssssssss state moved to payload
 [SCB] LOCAL PASS | data=0xcd
-push payload byte 22
-push payload byte 33
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8395
-[SCB] Unexpected LOCAL output byte actual=0x11
-push payload byte 44
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8405
-[SCB] Unexpected LOCAL output byte actual=0x22
+                2915 .........................crc_left 2  entered state moved to crc 33
+                2925 .........................crc_left 1  entered state moved to crc 44
+ssssssssssssssssss state moved to idle
+[SCB] Expected REMOTE packet: bird_remote_single_fragment_test_copy seq=1 frag=1 payload_bytes=4
+==================== Delete cur_frag_payload =========== idle state now
+rx_drop ..........................
+ssssssssssssssssss state moved to payload
+                2965 .........................crc_left 2  entered state moved to crc 11
+                2975 .........................crc_left 1  entered state moved to crc 22
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+====================0 Adding data 33
+ssssssssssssssssss state moved to payload
+                2995 ====================3 Adding data 44
 [SCB] Expected REMOTE packet: bird_remote_two_fragments_in_order_test_frag1_copy seq=2 frag=1 payload_bytes=4
-push payload byte aa
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8415
-[SCB] Unexpected LOCAL output byte actual=0x33
-push payload byte 55
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8425
-[SCB] Unexpected LOCAL output byte actual=0x44
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8435
-[SCB] Unexpected LOCAL output byte actual=0xaa
-push payload byte 11
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8445
-[SCB] Unexpected LOCAL output byte actual=0x55
-push payload byte 22
-push payload byte 33
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8465
-[SCB] Unexpected LOCAL output byte actual=0x11
-push payload byte 44
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8475
-[SCB] Unexpected LOCAL output byte actual=0x22
+                3005 .........................crc_left 2  entered state moved to crc aa
+                3015 .........................crc_left 1  entered state moved to crc 55
+no drop and is remote
+payload ready ........
+push back to frag_payload 33
+push back to frag_payload 44
+check if frag done
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+ssssssssssssssssss state moved to payload
+Error: "./verif/scoreboard.sv", 293: $unit::\scoreboard::compare_remote_word : at time 3035
+[SCB] REMOTE mismatch | expected=0x44332211 actual=0x00004433
+Dropppppppppppppppppppppppppppp
+Error: "./verif/scoreboard.sv", 293: $unit::\scoreboard::compare_remote_word : at time 3045
+[SCB] REMOTE mismatch | expected=0x000059f3 actual=0x00004433
+                3055 .........................crc_left 2  entered state moved to crc 33
+Error: "./verif/scoreboard.sv", 293: $unit::\scoreboard::compare_remote_word : at time 3055
+[SCB] REMOTE mismatch | expected=0x44332211 actual=0x00004589
+                3065 .........................crc_left 1  entered state moved to crc 44
+ssssssssssssssssss state moved to idle
 [SCB] Expected REMOTE packet: bird_remote_two_fragments_in_order_test_frag2_copy seq=2 frag=2 payload_bytes=4
-push payload byte a1
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8485
-[SCB] Unexpected LOCAL output byte actual=0x33
-push payload byte b1
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8495
-[SCB] Unexpected LOCAL output byte actual=0x44
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8505
-[SCB] Unexpected LOCAL output byte actual=0xa1
-push payload byte 55
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8515
-[SCB] Unexpected LOCAL output byte actual=0xb1
-push payload byte 66
-push payload byte 77
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8535
-[SCB] Unexpected LOCAL output byte actual=0x55
-push payload byte 88
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8545
-[SCB] Unexpected LOCAL output byte actual=0x66
-[SCB] Expected DROP packet: drop_frag_zero_test_copy cfg=0x01000401 expected_drop_cnt=5
-push payload byte a2
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8555
-[SCB] Unexpected LOCAL output byte actual=0x77
-push payload byte b2
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8565
-[SCB] Unexpected LOCAL output byte actual=0x88
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8575
-[SCB] Unexpected LOCAL output byte actual=0xa2
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8585
-[SCB] Unexpected LOCAL output byte actual=0xb2
-[SCB] Expected DROP packet: drop_payload_len_zero_test_copy cfg=0x01010000 expected_drop_cnt=6
-[SCB] Expected LOCAL packet: local_rdy_low_backpressure_test_copy bytes=6
-push payload byte a1
-push payload byte b2
-push payload byte c3
-push payload byte d4
-push payload byte e5
-push payload byte f6
-[SCB] LOCAL PASS | data=0xa1
-Error: "./verif/scoreboard.sv", 271: $unit::\scoreboard::compare_local_byte : at time 8785
-[SCB] LOCAL mismatch | expected=0xb2 actual=0xa1
-Error: "./verif/scoreboard.sv", 271: $unit::\scoreboard::compare_local_byte : at time 8795
-[SCB] LOCAL mismatch | expected=0xc3 actual=0xb2
-Error: "./verif/scoreboard.sv", 271: $unit::\scoreboard::compare_local_byte : at time 8805
-[SCB] LOCAL mismatch | expected=0xd4 actual=0xc3
-Error: "./verif/scoreboard.sv", 271: $unit::\scoreboard::compare_local_byte : at time 8815
-[SCB] LOCAL mismatch | expected=0xe5 actual=0xd4
-[SCB] Expected REMOTE packet: remote_rdy_low_backpressure_test_copy seq=1 frag=1 payload_bytes=4
-Error: "./verif/scoreboard.sv", 271: $unit::\scoreboard::compare_local_byte : at time 8825
-[SCB] LOCAL mismatch | expected=0xf6 actual=0xe5
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8835
-[SCB] Unexpected LOCAL output byte actual=0xf6
-push payload byte 12
-push payload byte 34
-push payload byte 56
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8875
-[SCB] Unexpected LOCAL output byte actual=0x12
-push payload byte 78
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8885
-[SCB] Unexpected LOCAL output byte actual=0x34
-push payload byte 9a
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8895
-[SCB] Unexpected LOCAL output byte actual=0x56
-push payload byte bc
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8905
-[SCB] Unexpected LOCAL output byte actual=0x78
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8915
-[SCB] Unexpected LOCAL output byte actual=0x9a
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 8925
-[SCB] Unexpected LOCAL output byte actual=0xbc
+==================== Delete cur_frag_payload =========== idle state now
+ssssssssssssssssss state moved to payload
+Dropppppppppppppppppppppppppppp
+                3105 .........................crc_left 2  entered state moved to crc 55
+                3115 .........................crc_left 1  entered state moved to crc 66
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+====================0 Adding data 77
+ssssssssssssssssss state moved to payload
+                3135 ====================3 Adding data 88
 [SCB] Expected REMOTE packet: bird_remote_fragments_out_of_order_test_frag2_copy seq=2 frag=2 payload_bytes=4
-push payload byte 31
-push payload byte 32
-push payload byte 33
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 9045
-[SCB] Unexpected LOCAL output byte actual=0x31
-push payload byte 34
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 9055
-[SCB] Unexpected LOCAL output byte actual=0x32
+                3145 .........................crc_left 2  entered state moved to crc a2
+                3155 .........................crc_left 1  entered state moved to crc b2
+no drop and is remote
+payload ready ........
+push back to frag_payload 77
+push back to frag_payload 88
+check if frag done
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+rx seq 2, active seq 2
+====================2 Adding data 31
+ssssssssssssssssss state moved to payload
+                3185 ====================3 Adding data 32
+                3195 .........................crc_left 2  entered state moved to crc 33
+                3205 .........................crc_left 1  entered state moved to crc 34
+no drop and is remote
+payload ready ........
+push back to frag_payload 31
+push back to frag_payload 32
+check if frag done
+ssssssssssssssssss state moved to idle
 [SCB] Expected REMOTE packet: bird_remote_fragments_out_of_order_test_frag1_copy seq=2 frag=1 payload_bytes=4
-push payload byte c2
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 9065
-[SCB] Unexpected LOCAL output byte actual=0x33
-push payload byte d2
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 9075
-[SCB] Unexpected LOCAL output byte actual=0x34
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 9085
-[SCB] Unexpected LOCAL output byte actual=0xc2
-push payload byte 21
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 9095
-[SCB] Unexpected LOCAL output byte actual=0xd2
-push payload byte 22
-push payload byte 23
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 9115
-[SCB] Unexpected LOCAL output byte actual=0x21
-push payload byte 24
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 9125
-[SCB] Unexpected LOCAL output byte actual=0x22
-push payload byte c1
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 9135
-[SCB] Unexpected LOCAL output byte actual=0x23
-push payload byte d1
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 9145
-[SCB] Unexpected LOCAL output byte actual=0x24
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 9155
-[SCB] Unexpected LOCAL output byte actual=0xc1
-ssssssssssssssssss state moved to idle
-ssssssssssssssssss state moved to idle
-ssssssssssssssssss state moved to idle
-ssssssssssssssssss state moved to idle
-[SCB] Expected LOCAL packet: local_crc_forward_test_copy bytes=6
 ==================== Delete cur_frag_payload =========== idle state now
-push new local pkt first byte aa
+rx seq 2, active seq 2
+====================2 Adding data c2
 ssssssssssssssssss state moved to payload
-push payload byte bb
-                9315 .........................crc_left 2  entered state moved to crc cc
-push crc byte cc
-[SCB] LOCAL PASS | data=0xaa
-                9325 .........................crc_left 1  entered state moved to crc dd
-push crc byte dd
+                3225 ====================3 Adding data d2
+                3245 .........................crc_left 2  entered state moved to crc 21
+                3255 .........................crc_left 1  entered state moved to crc 22
+no drop and is remote
+payload ready ........
+push back to frag_payload c2
+push back to frag_payload d2
+check if frag done
 ssssssssssssssssss state moved to idle
-[SCB] LOCAL PASS | data=0xbb
-[SCB] Expected LOCAL packet: bird_local_min_payload_test_copy bytes=3
 ==================== Delete cur_frag_payload =========== idle state now
-push new local pkt first byte 12
+rx seq 2, active seq 2
 ssssssssssssssssss state moved to payload
-[SCB] LOCAL PASS | data=0xcc
-push payload byte 34
-[SCB] LOCAL PASS | data=0xdd
-[SCB] LOCAL PASS | data=0x12
-                9365 .........................crc_left 2  entered state moved to crc a5
-push crc byte a5
-[SCB] LOCAL PASS | data=0x34
-[SCB] Expected DROP packet: drop_local_seq_num_not_one_test_copy cfg=0x02010400 expected_drop_cnt=7
-                9375 .........................crc_left 1  entered state moved to crc 5a
-push crc byte 5a
-ssssssssssssssssss state moved to idle
-==================== Delete cur_frag_payload =========== idle state now
-push new local pkt first byte c3
-ssssssssssssssssss state moved to crc
-[SCB] LOCAL PASS | data=0xa5
-[SCB] LOCAL PASS | data=0x5a
-                9405 .........................crc_left 2  entered state moved to crc 11
-push crc byte 11
-[SCB] LOCAL PASS | data=0xc3
-                9415 .........................crc_left 1  entered state moved to crc 22
-push crc byte 22
+Dropppppppppppppppppppppppppppp
+[SCB] Expected DROP packet: drop_seq_zero_test_copy cfg=0x00010401 expected_drop_cnt=2
+                3285 .........................crc_left 2  entered state moved to crc c1
+                3295 .........................crc_left 1  entered state moved to crc d1
 ssssssssssssssssss state moved to idle
 ==================== Delete cur_frag_payload =========== idle state now
 rx_drop ..........................
 ssssssssssssssssss state moved to payload
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 9425
-[SCB] Unexpected LOCAL output byte actual=0x11
-Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 9435
-[SCB] Unexpected LOCAL output byte actual=0x22
-[SCB] Received expected end marker. Expected packets=117
-                9445 .........................crc_left 2  entered state moved to crc 55
-                9455 .........................crc_left 1  entered state moved to crc 66
+Dropppppppppppppppppppppppppppp
+                3335 .........................crc_left 2  entered state moved to crc 30
+                3345 .........................crc_left 1  entered state moved to crc 40
 ssssssssssssssssss state moved to idle
-[9455] DRIVER received end-of-test marker
-Error: "./verif/scoreboard.sv", 340: $unit::\scoreboard::process_actual : at time 14435
-[SCB] Simulation ended with 9 expected REMOTE words not observed
-Error: "./verif/scoreboard.sv", 346: $unit::\scoreboard::process_actual : at time 14435
-[SCB] DROP_CNT mismatch at end | expected=7 actual=1
-[SCB] SUMMARY | expected_packets=117 checks=754 errors=45 coverage=100.00%
+[SCB] Expected DROP packet: drop_frag_zero_test_copy cfg=0x01000401 expected_drop_cnt=3
+==================== Delete cur_frag_payload =========== idle state now
+rx_drop ..........................
+ssssssssssssssssss state moved to payload
+Dropppppppppppppppppppppppppppp
+                3385 .........................crc_left 2  entered state moved to crc 11
+                3395 .........................crc_left 1  entered state moved to crc 22
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+rx_drop ..........................
+ssssssssssssssssss state moved to payload
+Dropppppppppppppppppppppppppppp
+[SCB] Expected DROP packet: drop_payload_len_zero_test_copy cfg=0x01010000 expected_drop_cnt=4
+                3425 .........................crc_left 2  entered state moved to crc cc
+                3435 .........................crc_left 1  entered state moved to crc dd
+ssssssssssssssssss state moved to idle
+[SCB] Expected DROP packet: bird_drop_reserved_bits_7_1_nonzero_test_copy cfg=0x01010402 expected_drop_cnt=5
+==================== Delete cur_frag_payload =========== idle state now
+rx_drop ..........................
+ssssssssssssssssss state moved to crc
+                3465 .........................crc_left 2  entered state moved to crc 66
+                3485 .........................crc_left 1  entered state moved to crc aa
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+rx_drop ..........................
+ssssssssssssssssss state moved to payload
+                3515 .........................crc_left 2  entered state moved to crc dd
+[SCB] Expected DROP packet: bird_drop_reserved_bits_23_21_nonzero_test_copy cfg=0x01210400 expected_drop_cnt=6
+                3525 .........................crc_left 1  entered state moved to crc 12
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+rx_drop ..........................
+ssssssssssssssssss state moved to payload
+                3565 .........................crc_left 2  entered state moved to crc 20
+                3575 .........................crc_left 1  entered state moved to crc 30
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+rx_drop ..........................
+ssssssssssssssssss state moved to payload
+[SCB] Expected DROP packet: bird_drop_reserved_bits_31_29_nonzero_test_copy cfg=0x21010400 expected_drop_cnt=7
+                3605 .........................crc_left 2  entered state moved to crc 78
+                3625 .........................crc_left 1  entered state moved to crc 91
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+rx_drop ..........................
+ssssssssssssssssss state moved to payload
+                3655 .........................crc_left 2  entered state moved to crc 94
+[SCB] Expected LOCAL packet: local_rdy_low_backpressure_test_copy bytes=6
+                3665 .........................crc_left 1  entered state moved to crc ab
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+rx_drop ..........................
+ssssssssssssssssss state moved to payload
+push payload byte a1
+                3705 .........................crc_left 2  entered state moved to crc b2
+push crc byte b2
+                3715 .........................crc_left 1  entered state moved to crc c3
+push crc byte c3
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+push new local pkt first byte d4
+ssssssssssssssssss state moved to payload
+push payload byte e5
+                3745 .........................crc_left 2  entered state moved to crc f6
+push crc byte f6
+[SCB] LOCAL PASS | data=0xa1
+Error: "./verif/scoreboard.sv", 271: $unit::\scoreboard::compare_local_byte : at time 3795
+[SCB] LOCAL mismatch | expected=0xb2 actual=0xa1
+Error: "./verif/scoreboard.sv", 271: $unit::\scoreboard::compare_local_byte : at time 3805
+[SCB] LOCAL mismatch | expected=0xc3 actual=0xb2
+Error: "./verif/scoreboard.sv", 271: $unit::\scoreboard::compare_local_byte : at time 3815
+[SCB] LOCAL mismatch | expected=0xd4 actual=0xc3
+Error: "./verif/scoreboard.sv", 271: $unit::\scoreboard::compare_local_byte : at time 3825
+[SCB] LOCAL mismatch | expected=0xe5 actual=0xd4
+[SCB] Expected REMOTE packet: remote_rdy_low_backpressure_test_copy seq=1 frag=1 payload_bytes=4
+Error: "./verif/scoreboard.sv", 271: $unit::\scoreboard::compare_local_byte : at time 3835
+[SCB] LOCAL mismatch | expected=0xf6 actual=0xe5
+Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 3845
+[SCB] Unexpected LOCAL output byte actual=0xf6
+                3865 .........................crc_left 1  entered state moved to crc 12
+push crc byte 12
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+====================0 Adding data 34
+ssssssssssssssssss state moved to payload
+                3885 ====================3 Adding data 56
+Error: "./verif/scoreboard.sv", 263: $unit::\scoreboard::compare_local_byte : at time 3885
+[SCB] Unexpected LOCAL output byte actual=0x12
+                3895 .........................crc_left 2  entered state moved to crc 78
+                3905 .........................crc_left 1  entered state moved to crc 9a
+no drop and is remote
+payload ready ........
+push back to frag_payload 34
+push back to frag_payload 56
+check if frag done
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+====================0 Adding data bc
+ssssssssssssssssss state moved to payload
+Error: "./verif/scoreboard.sv", 293: $unit::\scoreboard::compare_remote_word : at time 3955
+[SCB] REMOTE mismatch | expected=0x000059f3 actual=0x00005634
+Error: "./verif/scoreboard.sv", 293: $unit::\scoreboard::compare_remote_word : at time 3965
+[SCB] REMOTE mismatch | expected=0x24232221 actual=0x00005634
+Error: "./verif/scoreboard.sv", 293: $unit::\scoreboard::compare_remote_word : at time 3975
+[SCB] REMOTE mismatch | expected=0x34333231 actual=0x0000ee6d
+[SCB] Expected DROP packet: drop_local_seq_num_not_one_test_copy cfg=0x02010400 expected_drop_cnt=8
+                4045 .........................crc_left 2  entered state moved to crc 22
+                4055 .........................crc_left 1  entered state moved to crc 33
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+rx_drop ..........................
+ssssssssssssssssss state moved to payload
+[SCB] Expected LOCAL packet: random_valid_local_passtest0_copy bytes=6
+Dropppppppppppppppppppppppppppp
+                4085 .........................crc_left 2  entered state moved to crc 66
+                4105 .........................crc_left 1  entered state moved to crc 13
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+push new local pkt first byte ae
+ssssssssssssssssss state moved to payload
+Dropppppppppppppppppppppppppppp
+                4135 .........................crc_left 2  entered state moved to crc 9c
+Error: "./verif/scoreboard.sv", 271: $unit::\scoreboard::compare_local_byte : at time 4135
+[SCB] LOCAL mismatch | expected=0x13 actual=0xae
+[SCB] Expected LOCAL packet: random_valid_local_passtest1_copy bytes=5
+                4145 .........................crc_left 1  entered state moved to crc 0
+ssssssssssssssssss state moved to idle
+==================== Delete cur_frag_payload =========== idle state now
+push new local pkt first byte 0
+ssssssssssssssssss state moved to payload
+Dropppppppppppppppppppppppppppp
+Error: "./verif/scoreboard.sv", 271: $unit::\scoreboard::compare_local_byte : at time 4175
+[SCB] LOCAL mismatch | expected=0xae actual=0x00
+                4185 .........................crc_left 2  entered state moved to crc d8
+                4195 .........................crc_left 1  entered state moved to crc 7c
+ssssssssssssssssss state moved to idle
+[SCB] Expected LOCAL packet: random_valid_local_passtest2_copy bytes=4
+==================== Delete cur_frag_payload =========== idle state now
+push new local pkt first byte 0
+ssssssssssssssssss state moved to payload
+Dropppppppppppppppppppppppppppp
+Error: "./verif/scoreboard.sv", 271: $unit::\scoreboard::compare_local_byte : at time 4225
+[SCB] LOCAL mismatch | expected=0x40 actual=0x00
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest3_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest4_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest5_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest6_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest7_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest8_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest9_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest10_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest11_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest12_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest13_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest14_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest15_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest16_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest17_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest18_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest19_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest20_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest21_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest22_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest23_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest24_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest25_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest26_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest27_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest28_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest29_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest30_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest31_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest32_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest33_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest34_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest35_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest36_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest37_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest38_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest39_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest40_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest41_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest42_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest43_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest44_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest45_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest46_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest47_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest48_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest49_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest50_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest51_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest52_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest53_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest54_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest55_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest56_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest57_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest58_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest59_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest60_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest61_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest62_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest63_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest64_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest65_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest66_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest67_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest68_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest69_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest70_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest71_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest72_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest73_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest74_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest75_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest76_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest77_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest78_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest79_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest80_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest81_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest82_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest83_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest84_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest85_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest86_copy bytes=3
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest87_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest88_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest89_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest90_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest91_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest92_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest93_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest94_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest95_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest96_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest97_copy bytes=6
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest98_copy bytes=5
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Expected LOCAL packet: random_valid_local_passtest99_copy bytes=4
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[SCB] Received expected end marker. Expected packets=118
+Dropppppppppppppppppppppppppppp
+Dropppppppppppppppppppppppppppp
+[9665] DRIVER received end-of-test marker
+Error: "./verif/scoreboard.sv", 334: $unit::\scoreboard::process_actual : at time 14645
+[SCB] Simulation ended with 455 expected LOCAL bytes not observed
+Error: "./verif/scoreboard.sv", 340: $unit::\scoreboard::process_actual : at time 14645
+[SCB] Simulation ended with 3 expected REMOTE words not observed
+Error: "./verif/scoreboard.sv", 346: $unit::\scoreboard::process_actual : at time 14645
+[SCB] DROP_CNT mismatch at end | expected=8 actual=15
+[SCB] SUMMARY | expected_packets=118 checks=283 errors=19 coverage=100.00%
 [SCB] TEST FAILED
 $finish called from file "./verif/scoreboard.sv", line 363.
-$finish at simulation time                14435
+$finish at simulation time                14645
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 14435
-CPU Time:      0.380 seconds;       Data structure size:   0.1Mb
-Sat Jun 20 01:16:21 2026
+Time: 14645
+CPU Time:      0.460 seconds;       Data structure size:   0.1Mb
+Sat Jun 20 02:04:27 2026

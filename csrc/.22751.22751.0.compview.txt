@@ -1,0 +1,9 @@
+{"vcs1":{"timestamp_begin":1781909341.318021517, "rt":0.73, "ut":0.56, "st":0.17}}
+{"vcselab":{"timestamp_begin":1781909342.125556793, "rt":0.41, "ut":0.33, "st":0.09}}
+{"link":{"timestamp_begin":1781909342.599925550, "rt":0.25, "ut":0.17, "st":0.09}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1781909340.858642566}
+{"VCS_COMP_START_TIME": 1781909340.858642566}
+{"VCS_COMP_END_TIME": 1781909342.971515232}
+{"VCS_USER_OPTIONS": "-sverilog -full64 -debug_access+all -cm line+cond+tgl+branch+fsm+assert -cm_dir coverage_db/bird.vdb -f flist.f -l compile.log"}
+{"vcs1": {"peak_mem": 334956}}
+{"stitch_vcselab": {"peak_mem": 226576}}

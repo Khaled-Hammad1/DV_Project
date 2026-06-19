@@ -1,0 +1,14 @@
+make compile
+make run
+make gui
+make dve
+make code_cov
+make func_cov
+make full_cov
+make cov_open
+make full_cov_open
+make open
+make open_hierarchy
+make open_modlist
+make open_groups
+make clean
