@@ -229,6 +229,198 @@ task drop_frag_zero_test();
 endtask
 
 
+  
+task remote_rdy_low_backpressure_test();
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+
+  cfg = make_cfg(1'b1, 4, 1, 1);
+
+  payload   = '{8'h12, 8'h34, 8'h56, 8'h78};
+  crc_bytes = '{8'h9A, 8'hBC};
+
+  
+  send_expected_packet("remote_rdy_low_backpressure_test",
+                       cfg,
+                       payload,
+                       crc_bytes);
+
+  // Send the packet while remote_rdy = 0.
+  // The DUT should not lose the remote output word.
+  foreach (payload[i]) begin
+    send_input_byte($sformatf("remote_rdy_low_backpressure_test_payload_%0d", i),
+                    1'b1,
+                    payload[i],
+                    cfg,
+                    1'b1,   
+                    1'b0); 
+  end
+
+  send_input_byte("remote_rdy_low_backpressure_test_crc_0",
+                  1'b1,
+                  crc_bytes[0],
+                  cfg,
+                  1'b1,
+                  1'b0);
+
+  send_input_byte("remote_rdy_low_backpressure_test_crc_1",
+                  1'b1,
+                  crc_bytes[1],
+                  cfg,
+                  1'b1,
+                  1'b0);
+
+
+  repeat (3) begin
+    send_input_byte("remote_rdy_low_backpressure_test_hold",
+                    1'b0,
+                    8'h00,
+                    32'h0000_0000,
+                    1'b1,
+                    1'b0);
+  end
+
+ 
+  repeat (8) begin
+    send_input_byte("remote_rdy_low_backpressure_test_release",
+                    1'b0,
+                    8'h00,
+                    32'h0000_0000,
+                    1'b1,
+                    1'b1);
+  end
+
+endtask
+
+
+
+
+task local_rdy_low_backpressure_test();
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+ 
+  cfg = make_cfg(1'b0, 4, 1, 1);
+
+  payload   = '{8'hA1, 8'hB2, 8'hC3, 8'hD4};
+  crc_bytes = '{8'hE5, 8'hF6};
+
+ 
+  send_expected_packet("local_rdy_low_backpressure_test",
+                       cfg,
+                       payload,
+                       crc_bytes);
+
+  
+  foreach (payload[i]) begin
+    send_input_byte($sformatf("local_rdy_low_backpressure_test_payload_%0d", i),
+                    1'b1,
+                    payload[i],
+                    cfg,
+                    1'b0,  
+                    1'b1);  
+  end
+
+  send_input_byte("local_rdy_low_backpressure_test_crc_0",
+                  1'b1,
+                  crc_bytes[0],
+                  cfg,
+                  1'b0,
+                  1'b1);
+
+  send_input_byte("local_rdy_low_backpressure_test_crc_1",
+                  1'b1,
+                  crc_bytes[1],
+                  cfg,
+                  1'b0,
+                  1'b1);
+
+ 
+  repeat (3) begin
+    send_input_byte("local_rdy_low_backpressure_test_hold",
+                    1'b0,
+                    8'h00,
+                    32'h0000_0000,
+                    1'b0,
+                    1'b1);
+  end
+
+ 
+  repeat (8) begin
+    send_input_byte("local_rdy_low_backpressure_test_release",
+                    1'b0,
+                    8'h00,
+                    32'h0000_0000,
+                    1'b1,
+                    1'b1);
+  end
+
+endtask
+  
+task drop_payload_len_zero_test();
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  cfg = make_cfg(1'b0, 0, 1, 1);
+
+ 
+  payload = {};
+
+ 
+  crc_bytes = '{8'h55, 8'h66};
+
+  send_packet_cfg("drop_payload_len_zero_test",
+                  cfg,
+                  payload,
+                  crc_bytes);
+
+endtask
+  
+  
+task bird_remote_fragments_out_of_order_test();
+
+  bit [31:0] cfg_frag1;
+  bit [31:0] cfg_frag2;
+
+  byte unsigned payload_frag1[$];
+  byte unsigned payload_frag2[$];
+
+  byte unsigned crc_frag1[$];
+  byte unsigned crc_frag2[$];
+
+ 
+  cfg_frag1 = make_cfg(1'b1, 4, 2, 1);
+  cfg_frag2 = make_cfg(1'b1, 4, 2, 2);
+
+  payload_frag1 = '{8'h21, 8'h22, 8'h23, 8'h24};
+  payload_frag2 = '{8'h31, 8'h32, 8'h33, 8'h34};
+
+  crc_frag1 = '{8'hC1, 8'hD1};
+  crc_frag2 = '{8'hC2, 8'hD2};
+
+
+  send_packet_cfg("bird_remote_fragments_out_of_order_test_frag2",
+                  cfg_frag2,
+                  payload_frag2,
+                  crc_frag2);
+
+  send_packet_cfg("bird_remote_fragments_out_of_order_test_frag1",
+                  cfg_frag1,
+                  payload_frag1,
+                  crc_frag1);
+
+endtask
+  
+
+
+
 
   
   task run();
@@ -240,6 +432,10 @@ endtask
          bird_remote_single_fragment_test();
          bird_remote_two_fragments_in_order_test();
          drop_frag_zero_test();
+	drop_payload_len_zero_test(); 
+        local_rdy_low_backpressure_test();
+    	 remote_rdy_low_backpressure_test();
+   	 bird_remote_fragments_out_of_order_test(); 
 	
     // End markers.
     exp2scb.put(null);
