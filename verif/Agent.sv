@@ -39,13 +39,15 @@ class Agent;
     mon.mon2scb = mon2scb;
   endfunction:connect
   
-  task run ();
+   task run();
     fork
-        gen.run();
-        drv.run();
-        mon.run();
+      drv.run();
+      mon.run();
     join_none
-  endtask:run
+
+    gen.run();
+    wait (drv.done == 1'b1);
+  endtask
   
   
   
