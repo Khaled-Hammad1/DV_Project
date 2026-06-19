@@ -139,7 +139,26 @@ task drop_seq_zero_test();
 crc_bytes);
 endtask
 
+  
+task bird_local_min_payload_test();
 
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  
+  cfg = make_cfg(1'b0, 1, 1, 1);
+
+  payload = '{8'hA5};
+
+  crc_bytes = '{8'h5A, 8'hC3};
+
+  send_packet_cfg("bird_local_min_payload_test",
+                  cfg,
+                  payload,
+                  crc_bytes);
+
+endtask
 
 
 task bird_local_max_payload_test();
@@ -248,8 +267,7 @@ task remote_rdy_low_backpressure_test();
                        payload,
                        crc_bytes);
 
-  // Send the packet while remote_rdy = 0.
-  // The DUT should not lose the remote output word.
+
   foreach (payload[i]) begin
     send_input_byte($sformatf("remote_rdy_low_backpressure_test_payload_%0d", i),
                     1'b1,
@@ -417,13 +435,168 @@ task bird_remote_fragments_out_of_order_test();
                   crc_frag1);
 
 endtask
+
+task reset_behavior_test();
+
+
+  send_input_byte("reset_behavior_test_reset_0",
+                  1'b0,
+                  8'h00,
+                  32'h0000_0000,
+                  1'b1,
+                  1'b1,
+                  1'b0);
+
+  send_input_byte("reset_behavior_test_reset_1",
+                  1'b0,
+                  8'h00,
+                  32'h0000_0000,
+                  1'b1,
+                  1'b1,
+                  1'b0);
+
+  send_input_byte("reset_behavior_test_reset_2",
+                  1'b0,
+                  8'h00,
+                  32'h0000_0000,
+                  1'b1,
+                  1'b1,
+                  1'b0);
+
+  send_idle_cycles(2);
+
+endtask
   
+task in_vld_low_no_transfer_test();
+
+  bit [31:0] cfg;
+
+  cfg = make_cfg(1'b0, 4, 1, 1);
 
 
+  send_input_byte("in_vld_low_no_transfer_test_byte_0",1'b0,8'hAA,
+                  cfg,
+                  1'b1,
+                  1'b1);
+
+  send_input_byte("in_vld_low_no_transfer_test_byte_1",
+                  1'b0,
+                  8'hBB,
+                  cfg,
+                  1'b1,
+                  1'b1);
+
+  send_input_byte("in_vld_low_no_transfer_test_byte_2",
+                  1'b0,
+                  8'hCC,
+                  cfg,
+                  1'b1,
+                  1'b1);
+
+  send_input_byte("in_vld_low_no_transfer_test_byte_3",
+                  1'b0,
+                  8'hDD,
+                  cfg,
+                  1'b1,
+                  1'b1);
 
 
+  send_input_byte("in_vld_low_no_transfer_test_crc_0",
+                  1'b0,
+                  8'h12,
+                  cfg,
+                  1'b1,
+                  1'b1);
+
+  send_input_byte("in_vld_low_no_transfer_test_crc_1",
+                  1'b0,
+                  8'h34,
+                  cfg,
+                  1'b1,
+                  1'b1);
+
+  send_idle_cycles(2);
+
+endtask
   
+task local_crc_forward_test();
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  cfg = make_cfg(1'b0, 4, 1, 1);
+
+  payload = '{8'hAA, 8'hBB, 8'hCC, 8'hDD};
+
+  crc_bytes = '{8'h12, 8'h34};
+
+  send_packet_cfg("local_crc_forward_test",
+                  cfg,
+                  payload,
+                  crc_bytes);
+
+endtask
+  
+task drop_local_seq_num_not_one_test();//BUG
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+
+  cfg = make_cfg(1'b0, 4, 2, 1);
+
+  payload = '{8'h11, 8'h22, 8'h33, 8'h44};
+  crc_bytes = '{8'h55, 8'h66};
+
+
+  send_packet_cfg("drop_local_seq_num_not_one_test",
+                  cfg,
+                  payload,
+                  crc_bytes);
+
+endtask
+
+
+task random_valid_local_pass_test(int n = 5);
+
+  transaction tr;
+  byte unsigned payload[$];
+  byte unsigned crc[$];
+  bit [31:0] cfg;
+
+  for (int k = 0; k < n; k++) begin
+
+    tr = new($sformatf("random_valid_local_passtest%0d", k));
+
+    if (!tr.randomize() with {
+      cfg_should_be_valid == 1'b1;
+      cfg[0] == 1'b0;   // local only
+    }) begin
+      $display("[GEN] Randomization failed in random_valid_local_pass_test");
+      $finish;
+    end
+
+    cfg = tr.cfg;
+
+    payload.delete();
+    crc.delete();
+
+    for (int i = 0; i < tr.payload_len(); i++) begin
+      payload.push_back($urandom_range(0, 255));
+    end
+
+    crc.push_back(8'h00);
+    crc.push_back(8'h00);
+
+    send_packet_cfg(tr.tr_name,cfg,payload,crc);
+
+  end
+  endtask
+
   task run();
+  random_valid_local_pass_test(100);
 	bird_drop_reserved_bits_7_1_nonzero_test();
 	bird_drop_reserved_bits_23_21_nonzero_test();
 	bird_drop_reserved_bits_31_29_nonzero_test();
@@ -436,7 +609,11 @@ endtask
         local_rdy_low_backpressure_test();
     	 remote_rdy_low_backpressure_test();
    	 bird_remote_fragments_out_of_order_test(); 
-	
+	reset_behavior_test();
+    in_vld_low_no_transfer_test();
+    local_crc_forward_test();
+    bird_local_min_payload_test();
+    drop_local_seq_num_not_one_test();//bug
     // End markers.
     exp2scb.put(null);
     gen2drv.put(null);
