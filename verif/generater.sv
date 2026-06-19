@@ -68,10 +68,84 @@ endtask
     send_idle_cycles(1);
   endtask
 
+
+  
+task bird_drop_reserved_bits_7_1_nonzero_test();
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  cfg = make_cfg(1'b0, 4, 1, 1);
+
+  cfg[7:1] = 7'b000_0001;
+
+  payload = '{8'hAA, 8'hBB, 8'hCC, 8'hDD};
+  crc_bytes = '{8'h12, 8'h34};
+
+  send_packet_cfg("bird_drop_reserved_bits_7_1_nonzero_test",cfg,payload,
+                  crc_bytes);
+
+endtask
+  
+task bird_drop_reserved_bits_23_21_nonzero_test();
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  cfg = make_cfg(1'b0, 4, 1, 1);
+
+  cfg[23:21] = 3'b001;
+
+  payload = '{8'h10, 8'h20, 8'h30, 8'h40};
+  crc_bytes = '{8'h56, 8'h78};
+
+  send_packet_cfg("bird_drop_reserved_bits_23_21_nonzero_test",cfg,payload,
+crc_bytes);
+
+endtask
+  
+task bird_drop_reserved_bits_31_29_nonzero_test();
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  cfg = make_cfg(1'b0, 4, 1, 1);
+
+  cfg[31:29] = 3'b001;
+
+  payload = '{8'h91, 8'h92, 8'h93, 8'h94};
+  crc_bytes = '{8'hAB, 8'hCD};
+
+  send_packet_cfg("bird_drop_reserved_bits_31_29_nonzero_test",cfg,payload,
+crc_bytes);
+
+endtask  
+  
+task drop_seq_zero_test();
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  cfg = make_cfg(1'b1, 4, 0, 1);
+
+  payload = '{8'h10, 8'h20, 8'h30, 8'h40};
+  crc_bytes = '{8'hAA, 8'hBB};
+
+  send_packet_cfg("drop_seq_zero_test",cfg,payload,
+crc_bytes);
+endtask
+
   
   task run();
-
-
+	bird_drop_reserved_bits_7_1_nonzero_test();
+	bird_drop_reserved_bits_23_21_nonzero_test();
+	bird_drop_reserved_bits_31_29_nonzero_test();
+	drop_seq_zero_test();
+	
     // End markers.
     exp2scb.put(null);
     gen2drv.put(null);
