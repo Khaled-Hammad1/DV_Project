@@ -1,0 +1,8 @@
+<Command name="schRTLInfo"  delimiter="."  >
+<RTLBlock >
+<RTLInfo   name="rx_st_0"  type="2"  fileName="./design/Brid.sv"  >
+    <Seg beginLine="260"  endLine="365"  />
+  </RTLInfo>
+<Instance name="top_tb.dut"  />
+</RTLBlock>
+</Command>

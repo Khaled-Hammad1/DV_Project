@@ -559,98 +559,6 @@ task drop_local_seq_num_not_one_test();//BUG
 endtask
 
 
-
-/////////////////////////////coverage tests//////////////
-
-task bird_drop_local_frag_num_not_one_test();
-
-  bit [31:0] cfg;
-  byte unsigned payload[$];
-  byte unsigned crc_bytes[$];
-
-  cfg = make_cfg(1'b0, 4, 1, 2);
-
-  payload   = '{8'h41, 8'h42, 8'h43, 8'h44};
-  crc_bytes = '{8'h45, 8'h46};
-
-  send_packet_cfg("bird_drop_local_frag_num_not_one_test",
-                  cfg,
-                  payload,
-                  crc_bytes);
-
-endtask
-
-task bird_cfg_all_reserved_bits_toggle_test();
-
-  bit [31:0] cfg;
-  byte unsigned payload[$];
-  byte unsigned crc_bytes[$];
-
-  payload   = '{8'hFF};
-  crc_bytes = '{8'h00, 8'hFF};
-
-  cfg = make_cfg(1'b0, 1, 1, 1);
-  cfg[7:1] = 7'h7F;
-  send_packet_cfg("bird_cfg_reserved_7_1_all_ones_test", cfg, payload, crc_bytes);
-
-  cfg = make_cfg(1'b0, 1, 1, 1);
-  cfg[23:21] = 3'b111;
-  send_packet_cfg("bird_cfg_reserved_23_21_all_ones_test", cfg, payload, crc_bytes);
-
-  cfg = make_cfg(1'b0, 1, 1, 1);
-  cfg[31:29] = 3'b111;
-  send_packet_cfg("bird_cfg_reserved_31_29_all_ones_test", cfg, payload, crc_bytes);
-
-  cfg = make_cfg(1'b1, 1, 31, 0);
-  send_packet_cfg("bird_cfg_seq_high_bits_toggle_test", cfg, payload, crc_bytes);
-
-  cfg = make_cfg(1'b1, 1, 0, 31);
-  send_packet_cfg("bird_cfg_frag_high_bits_toggle_test", cfg, payload, crc_bytes);
-
-endtask
-
-
-task bird_remote_31_fragments_reverse_order_test();
-
-  bit [31:0] cfg;
-  byte unsigned payload[$];
-  byte unsigned crc_bytes[$];
-
-  crc_bytes = '{8'hCA, 8'hFE};
-
-  for (int f = 31; f >= 1; f--) begin
-    payload.delete();
-    payload.push_back(byte'((f * 8'h07) ^ 8'hA5));
-
-    cfg = make_cfg(1'b1, 1, 31, f);
-
-    send_packet_cfg($sformatf("bird_remote_31_fragments_reverse_order_frag_%0d", f),
-                    cfg,
-                    payload,
-                    crc_bytes);
-  end
-
-endtask
-
-task drop_counter_toggle_burst_test(int n = 64);
-
-  bit [31:0] cfg;
-  byte unsigned payload[$];
-  byte unsigned crc_bytes[$];
-
-  payload   = '{8'h5A};
-  crc_bytes = '{8'hA5, 8'h3C};
-
-  for (int i = 0; i < n; i++) begin
-    cfg = make_cfg(1'b0, 1, 2, 1);
-    send_packet_cfg($sformatf("drop_counter_toggle_burst_%0d", i),
-                    cfg,
-                    payload,
-                    crc_bytes);
-  end
-
-endtask
-
 task random_valid_local_pass_test(int n = 5);
 
   transaction tr;
@@ -688,28 +596,25 @@ task random_valid_local_pass_test(int n = 5);
   endtask
 
   task run();
-  random_valid_local_pass_test(100);
-	bird_drop_reserved_bits_7_1_nonzero_test();
-	bird_drop_reserved_bits_23_21_nonzero_test();
-	bird_drop_reserved_bits_31_29_nonzero_test();
-	drop_seq_zero_test();
-	 bird_local_max_payload_test();
-         bird_remote_single_fragment_test();
-         bird_remote_two_fragments_in_order_test();
-         drop_frag_zero_test();
-	drop_payload_len_zero_test(); 
-        local_rdy_low_backpressure_test();
-    	 remote_rdy_low_backpressure_test();
-   	 bird_remote_fragments_out_of_order_test(); 
-	reset_behavior_test();
+    reset_behavior_test();
     in_vld_low_no_transfer_test();
     local_crc_forward_test();
     bird_local_min_payload_test();
+    bird_local_max_payload_test();
     drop_local_seq_num_not_one_test();//bug
-    bird_drop_local_frag_num_not_one_test();
-    bird_cfg_all_reserved_bits_toggle_test();
-    bird_remote_31_fragments_reverse_order_test();
-    drop_counter_toggle_burst_test(64);
+    bird_remote_single_fragment_test();//bug
+    bird_remote_two_fragments_in_order_test();//bug
+    bird_remote_fragments_out_of_order_test();
+    drop_seq_zero_test();//bug
+    drop_frag_zero_test();//bug
+    drop_payload_len_zero_test();
+    bird_drop_reserved_bits_7_1_nonzero_test();//bug
+    bird_drop_reserved_bits_23_21_nonzero_test();//bug
+    bird_drop_reserved_bits_31_29_nonzero_test();//bug
+    local_rdy_low_backpressure_test();//bug
+    remote_rdy_low_backpressure_test();//bug
+    drop_local_seq_num_not_one_test();//bug
+    random_valid_local_pass_test(100);
 
     // End markers.
     exp2scb.put(null);

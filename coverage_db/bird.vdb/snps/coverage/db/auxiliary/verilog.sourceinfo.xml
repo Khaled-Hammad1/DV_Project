@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!DOCTYPE cov SYSTEM "ucdb_srcinfo.dtd">
+  <srcinfo name="/home/st58/BIRD_1220523"  >
+    <ucapi_version  major_ver="13"  minor_ver="1"  patch_str="T-2022.06-SP2"  />
+      <fileinfo name="./design/Brid.sv"  id="0"  timestamp="1781392196"  />
+      <fileinfo name="./verif/interface.sv"  id="1"  timestamp="1781768344"  />
+      <fileinfo name="./verif/Transaction.sv"  id="2"  timestamp="1781903704"  />
+      <fileinfo name="./verif/generater.sv"  id="3"  timestamp="1781907821"  />
+      <fileinfo name="./verif/driver.sv"  id="4"  timestamp="1781803601"  />
+      <fileinfo name="./verif/Monitor.sv"  id="5"  timestamp="1781626710"  />
+      <fileinfo name="./verif/scoreboard.sv"  id="6"  timestamp="1781903740"  />
+      <fileinfo name="./verif/Agent.sv"  id="7"  timestamp="1781903704"  />
+      <fileinfo name="./verif/Env.sv"  id="8"  timestamp="1781903704"  />
+      <fileinfo name="./verif/test.sv"  id="9"  timestamp="1781903704"  />
+      <fileinfo name="./verif/testbench.sv"  id="10"  timestamp="1781906946"  />
+      <fileinfo name=""  id="11"  />
+    </srcinfo>
