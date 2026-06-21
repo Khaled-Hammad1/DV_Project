@@ -557,7 +557,202 @@ task drop_local_seq_num_not_one_test();//BUG
                   crc_bytes);
 
 endtask
+task bird_drop_local_frag_num_not_one_test();
 
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  cfg = make_cfg(1'b0, 4, 1, 2);
+
+  payload   = '{8'h41, 8'h42, 8'h43, 8'h44};
+  crc_bytes = '{8'h45, 8'h46};
+
+  send_packet_cfg("bird_drop_local_frag_num_not_one_test",
+                  cfg,
+                  payload,
+                  crc_bytes);
+
+endtask
+
+task bird_cfg_all_reserved_bits_toggle_test();
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  payload   = '{8'hFF};
+  crc_bytes = '{8'h00, 8'hFF};
+
+  cfg = make_cfg(1'b0, 1, 1, 1);
+  cfg[7:1] = 7'h7F;
+  send_packet_cfg("bird_cfg_reserved_7_1_all_ones_test", cfg, payload, crc_bytes);
+
+  cfg = make_cfg(1'b0, 1, 1, 1);
+  cfg[23:21] = 3'b111;
+  send_packet_cfg("bird_cfg_reserved_23_21_all_ones_test", cfg, payload, crc_bytes);
+
+  cfg = make_cfg(1'b0, 1, 1, 1);
+  cfg[31:29] = 3'b111;
+  send_packet_cfg("bird_cfg_reserved_31_29_all_ones_test", cfg, payload, crc_bytes);
+
+  cfg = make_cfg(1'b1, 1, 31, 0);
+  send_packet_cfg("bird_cfg_seq_high_bits_toggle_test", cfg, payload, crc_bytes);
+
+  cfg = make_cfg(1'b1, 1, 0, 31);
+  send_packet_cfg("bird_cfg_frag_high_bits_toggle_test", cfg, payload, crc_bytes);
+
+endtask
+
+  
+
+task bird_remote_31_fragments_reverse_order_test();
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  crc_bytes = '{8'hCA, 8'hFE};
+
+  for (int f = 31; f >= 1; f--) begin
+    payload.delete();
+    payload.push_back(byte'((f * 8'h07) ^ 8'hA5));
+
+    cfg = make_cfg(1'b1, 1, 31, f);
+
+    send_packet_cfg($sformatf("bird_remote_31_fragments_reverse_order_frag_%0d", f),
+                    cfg,
+                    payload,
+                    crc_bytes);
+  end
+
+endtask
+
+task drop_counter_toggle_burst_test(int n = 64);
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  payload   = '{8'h5A};
+  crc_bytes = '{8'hA5, 8'h3C};
+
+  for (int i = 0; i < n; i++) begin
+    cfg = make_cfg(1'b0, 1, 2, 1);
+    send_packet_cfg($sformatf("drop_counter_toggle_burst_%0d", i),
+                    cfg,
+                    payload,
+                    crc_bytes);
+  end
+
+endtask
+task remote_data_upper_toggle_small_test();
+
+  bit [31:0] cfg;
+  byte unsigned payload[$];
+  byte unsigned crc_bytes[$];
+
+  for (int p = 0; p < 4; p++) begin
+
+    payload.delete();
+    crc_bytes.delete();
+
+    case (p)
+      0: payload = '{8'h00, 8'hFF, 8'h55, 8'hAA};
+      1: payload = '{8'hFF, 8'h00, 8'hAA, 8'h55};
+      2: payload = '{8'h0F, 8'hF0, 8'h33, 8'hCC};
+      default: payload = '{8'hF0, 8'h0F, 8'hCC, 8'h33};
+    endcase
+
+    crc_bytes.push_back(byte'(8'hA5 ^ p[7:0]));
+    crc_bytes.push_back(byte'(8'h5A ^ p[7:0]));
+
+    cfg = make_cfg(1'b1, 6, 1, 1);
+
+    send_packet_cfg($sformatf("remote_data_upper_toggle_smalltest%0d", p),
+                    cfg,
+                    payload,
+                    crc_bytes);
+
+    send_idle_cycles(4);
+
+  end
+endtask
+task fsm_payload_to_idle_reset_test();
+
+  bit [31:0] cfg;
+
+  cfg = make_cfg(
+    1'b1,   // remote
+    4,      // PAYLOAD_LEN = 4, so it enters RX_PAYLOAD
+    1,      // SEQ_NUM = 1
+    4       // FRAG_NUM = 4
+  );
+
+ 
+  send_input_byte(
+    "fsm_payload_to_idle_reset_first_payload",
+    1'b1,
+    8'hA1,
+    cfg,
+    1'b1,
+    1'b1
+  );
+
+  
+  send_input_byte(
+    "fsm_payload_to_idle_reset_second_payload",
+    1'b1,
+    8'hB2,
+    cfg,
+    1'b1,
+    1'b1
+  );
+
+  
+  send_input_byte(
+    "fsm_payload_to_idle_reset_assert_reset_0",
+    1'b0,
+    8'h00,
+    32'h0000_0000,
+    1'b1,
+    1'b1,
+    1'b0
+  );
+
+  send_input_byte(
+    "fsm_payload_to_idle_reset_assert_reset_1",
+    1'b0,
+    8'h00,
+    32'h0000_0000,
+    1'b1,
+    1'b1,
+    1'b0
+  );
+
+  send_input_byte(
+    "fsm_payload_to_idle_reset_release_reset_0",
+    1'b0,
+    8'h00,
+    32'h0000_0000,
+    1'b1,
+    1'b1,
+    1'b1
+  );
+
+  send_input_byte(
+    "fsm_payload_to_idle_reset_release_reset_1",
+    1'b0,
+    8'h00,
+    32'h0000_0000,
+    1'b1,
+    1'b1,
+    1'b1
+  );
+
+  send_idle_cycles(2);
+
+endtask
 
 task random_valid_local_pass_test(int n = 5);
 
@@ -572,7 +767,7 @@ task random_valid_local_pass_test(int n = 5);
 
     if (!tr.randomize() with {
       cfg_should_be_valid == 1'b1;
-      cfg[0] == 1'b0;   // local only
+      cfg[0] == 1'b0;   
     }) begin
       $display("[GEN] Randomization failed in random_valid_local_pass_test");
       $finish;
@@ -614,6 +809,14 @@ task random_valid_local_pass_test(int n = 5);
     local_rdy_low_backpressure_test();//bug
     remote_rdy_low_backpressure_test();//bug
     drop_local_seq_num_not_one_test();//bug
+    bird_drop_local_frag_num_not_one_test();
+    bird_cfg_all_reserved_bits_toggle_test();
+    bird_remote_31_fragments_reverse_order_test();
+    remote_data_upper_toggle_small_test();
+    fsm_payload_to_idle_reset_test();
+    drop_counter_toggle_burst_test(64);
+
+
     random_valid_local_pass_test(100);
 
     // End markers.
